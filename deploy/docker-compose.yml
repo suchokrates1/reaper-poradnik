@@ -1,0 +1,23 @@
+services:
+  reaper:
+    image: nginx:alpine
+    container_name: reaper
+    restart: unless-stopped
+    networks:
+      - proxy
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+      - traefik.constraint-label=dell-local
+      - traefik.http.routers.reaper.rule=Host(`reaper.vestmedia.pl`)
+      - traefik.http.routers.reaper.entrypoints=https
+      - traefik.http.routers.reaper.tls=true
+      - traefik.http.routers.reaper.tls.certresolver=cloudflare
+      - traefik.http.services.reaper.loadbalancer.server.port=80
+
+networks:
+  proxy:
+    external: true
