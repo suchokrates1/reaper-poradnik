@@ -10,10 +10,20 @@ CSS_SNIPPET = """
 .zoomstage img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; border:0; border-radius:0; box-shadow:none; }
 .zoomstage .zoom-wide { opacity:0; z-index:2; }
 .zoomstage .zoom-detail { opacity:1; z-index:1; }
-@keyframes rvm-zoom-wide { 0%,8% { opacity:1; transform:scale(1); } 65% { opacity:1; transform:scale(var(--zoom-scale,1)); } 100% { opacity:0; transform:scale(var(--zoom-scale,1)); } }
-@keyframes rvm-zoom-detail { 0%,65% { opacity:0; } 100% { opacity:1; } }
-.zoomstage.playing .zoom-wide { animation: rvm-zoom-wide 2.4s ease-in-out 1; }
-.zoomstage.playing .zoom-detail { animation: rvm-zoom-detail 2.4s ease-in-out 1; }
+@keyframes rvm-zoom-wide {
+  0%, 10% { opacity:1; transform:scale(1); }
+  45% { opacity:0; transform:scale(var(--zoom-scale,1)); }
+  80% { opacity:0; transform:scale(var(--zoom-scale,1)); }
+  90%, 100% { opacity:1; transform:scale(1); }
+}
+@keyframes rvm-zoom-detail {
+  0%, 10% { opacity:0; }
+  45% { opacity:1; }
+  80% { opacity:1; }
+  90%, 100% { opacity:0; }
+}
+.zoomstage.playing .zoom-wide { animation: rvm-zoom-wide 6s ease-in-out infinite; }
+.zoomstage.playing .zoom-detail { animation: rvm-zoom-detail 6s ease-in-out infinite; }
 .zoom-replay { display:inline-flex; align-items:center; gap:0.4rem; margin-top:0.6rem; font:inherit; font-size:0.95rem; padding:0.45rem 0.85rem; border:2px solid var(--accent); border-radius:0.4rem; background:var(--bg); color:var(--fg); cursor:pointer; }
 .zoom-replay:hover, .zoom-replay:focus-visible { background:var(--accent); color:var(--btnfg); }
 @media (prefers-reduced-motion: reduce) { .zoom-wide, .zoom-replay { display:none !important; } }
@@ -34,7 +44,8 @@ JS_SNIPPET = """
     if (stages.length && !reduce && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
-          if (entry.isIntersecting) { playZoom(entry.target); io.unobserve(entry.target); }
+          if (entry.isIntersecting) { entry.target.classList.add('playing'); }
+          else { entry.target.classList.remove('playing'); }
         });
       }, {threshold:0.4});
       stages.forEach(function(s){ io.observe(s); });
