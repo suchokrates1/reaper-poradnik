@@ -1,4 +1,5 @@
 import re, html
+import zoom_assets
 
 NV_SRC = "/mnt/user-data/outputs/poradnik-reaper-osara-nvda-podcast.html"
 LV_SRC = "/mnt/user-data/outputs/poradnik-reaper-slabowidzacy.html"
@@ -107,9 +108,9 @@ img.fig { display:block; max-width:100%; height:auto; border:3px solid var(--img
   .a11y-bar { font-size:0.95rem; }
 }
 @media print { .skip, .chapnav, .top-bar { display:none; } a { color:inherit; } }
-"""
+""" + zoom_assets.CSS_SNIPPET
 
-SCRIPT = """
+SCRIPT = zoom_assets.JS_SNIPPET + """
 (function(){
   function safeGet(k){ try{ return localStorage.getItem(k); } catch(e){ return null; } }
   function safeSet(k,v){ try{ localStorage.setItem(k,v); } catch(e){} }
@@ -133,6 +134,7 @@ SCRIPT = """
       location.hash = which;
       var target = panels[which];
       if (target) target.focus({preventScroll:false});
+      if (window.rvmInitZoomFigs) window.rvmInitZoomFigs(target);
       window.scrollTo(0,0);
     } else if (location.hash) {
       history.replaceState(null, '', location.pathname);

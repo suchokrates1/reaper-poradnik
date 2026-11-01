@@ -1,5 +1,6 @@
 import re, unicodedata, html, base64, os
 import markdown
+import zoom_assets
 
 SRC = "/mnt/user-data/outputs/reaper-podcast-slabowidzacy.md"
 OUT = "/mnt/user-data/outputs/poradnik-reaper-slabowidzacy.html"
@@ -56,8 +57,7 @@ def render(body):
     md.reset()
     h = md.convert(body)
     h = h.replace("<th>", '<th scope="col">')
-    h = embed_images(h)
-    h = h.replace('<img ', '<img loading="lazy" class="fig" ')
+    h = zoom_assets.replace_fig_imgs(h)
     h = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener noreferrer"', h)
     return h
 
@@ -200,6 +200,7 @@ footer {{ border-top:4px solid var(--accent); margin-top:3.5rem; padding-top:1.1
 figure {{ margin:1.1rem 0 1.6rem; }}
 img.fig {{ display:block; max-width:100%; height:auto; border:3px solid var(--imgborder); border-radius:0.4rem; box-shadow:0 2px 10px rgba(0,0,0,0.18); }}
 @media print {{ .skip, .chapnav {{ display:none; }} a {{ color:inherit; }} img.fig {{ max-width:100%; }} }}
+{zoom_assets.CSS_SNIPPET}
 </style>
 </head>
 <body>
@@ -221,6 +222,7 @@ img.fig {{ display:block; max-width:100%; height:auto; border:3px solid var(--im
 <p><a href="{SITE}">vestmedia.pl</a> | <a href="mailto:{MAIL}">{MAIL}</a> | <a href="#spis-tresci">Powrót do spisu treści</a></p>
 </footer>
 </div>
+<script>{zoom_assets.JS_SNIPPET}</script>
 </body>
 </html>
 """
