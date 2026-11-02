@@ -466,8 +466,8 @@ img.fig { display:block; max-width:100%; height:auto; border:3px solid var(--img
 <li>Zaznacz ścieżkę ze skończonym łańcuchem (np. Mowa) i otwórz jej okno FX (<strong>F</strong>). Fokus stoi na liście wtyczek.</li>
 <li><strong>Ctrl+A</strong>: zaznacza wszystkie wtyczki na liście (NVDA: „wszystko zaznaczone" albo podobny komunikat).</li>
 <li><strong>Ctrl+C</strong>: kopiuje zaznaczone wtyczki do schowka (NVDA: „skopiowano" / „copied").</li>
-<li>Zaznacz ścieżkę docelową, otwórz jej okno FX (<strong>F</strong> — jeśli ścieżka nie ma jeszcze żadnych wtyczek, zamknij od razu okno „Add FX" klawiszem <strong>Esc</strong>, żeby dostać się do pustego okna FX), fokus na liście wtyczek (pustej).</li>
-<li><strong>Ctrl+V</strong>: wkleja cały skopiowany łańcuch razem z ustawieniami. NVDA potwierdza dodanie wtyczek, tak samo jak przy zwykłym dodawaniu.</li>
+<li>Zaznacz ścieżkę docelową, otwórz jej okno FX (<strong>F</strong>). Jeśli ścieżka nie ma jeszcze żadnych wtyczek, REAPER od razu otworzy też okno „Add FX" na wierzchu — <strong>uwaga: Escape (albo Cancel) zamyka wtedy całe okno FX razem z nim, nie tylko „Add FX"</strong>. Żeby zostać w pustym, ale otwartym oknie FX, najprościej dodać w ten sposób dowolną wtyczkę (wpisz jej nazwę w polu wyszukiwania, Enter), a zaraz potem zaznaczyć ją na liście i usunąć klawiszem <strong>Delete</strong> — okno FX zostaje otwarte i puste. Fokus zostaje na (teraz pustej) liście wtyczek.</li>
+<li><strong>Ctrl+V</strong>: wkleja cały skopiowany łańcuch razem z ustawieniami. NVDA potwierdza dodanie wtyczek, tak samo jak przy zwykłym dodawaniu. <strong>Cała ta sekwencja została sprawdzona na żywo w REAPERZE.</strong></li>
 </ol>
 <p><strong>Zapisanie łańcucha na stałe (do użycia w innych projektach):</strong></p>
 <ol>
@@ -477,7 +477,7 @@ img.fig { display:block; max-width:100%; height:auto; border:3px solid var(--img
 <p><strong>Wczytanie zapisanego łańcucha:</strong></p>
 <ul>
 <li>Najprościej: w oknie „Add FX" (ten sam ekran, co przy dodawaniu pojedynczej wtyczki — rozdział 4.1) wpisz w polu wyszukiwania nazwę zapisanego łańcucha. Zwykle pojawia się na liście wyników obok zwykłych wtyczek — wybierz go tak samo (Strzałka w dół, Enter).</li>
-<li>Jeśli go tam nie znajdziesz: w pustym oknie FX (albo na liście wtyczek) otwórz menu kontekstowe klawiszem <strong>Apps</strong> (albo Shift+F10) i poszukaj pozycji w stylu <strong>„Load FX chain..."</strong> — otworzy się okno wyboru pliku, w którym wskazujesz zapisany <code>.RfxChain</code>.</li>
+<li>Jeśli go tam nie znajdziesz: na liście wtyczek w oknie FX otwórz menu kontekstowe klawiszem <strong>Apps</strong> (albo Shift+F10), wejdź w podmenu <strong>„FX chains"</strong>, a w nim wybierz <strong>„Load FX chain..."</strong> (skrót: Shift+Insert) — otworzy się okno wyboru pliku, w którym wskazujesz zapisany <code>.RfxChain</code>. W tym samym podmenu „FX chains" znajdziesz też „Save selected FX as chain..." i „Save all FX as chain..." — alternatywę dla zwykłego Ctrl+S z punktu wyżej. <strong>Potwierdzone w praktyce: menu jest zagnieżdżone, nie jako pozycja bezpośrednio na pierwszym poziomie.</strong></li>
 </ul>
 <p><strong>Usunięcie pojedynczej wtyczki z łańcucha:</strong> zaznacz ją na liście w oknie FX i naciśnij <strong>Delete</strong> (ta sama lista, ten sam klawisz, co przy innych elementach w REAPERZE).</p>
 <p><strong>Tymczasowe wyłączenie wtyczki bez usuwania jej z łańcucha:</strong> w oknie samej wtyczki odznacz checkbox <strong>„FX Active"</strong> (Tab do niego tak jak w krokach powyżej, Shift+Spacja przełącza) — dźwięk przechodzi przez nią bez przetwarzania, a ustawienia zostają zapamiętane na wypadek, gdybyś chciał ją z powrotem włączyć.</p>
@@ -576,11 +576,11 @@ img.fig { display:block; max-width:100%; height:auto; border:3px solid var(--img
 <nav class="chapnav" aria-label="Nawigacja po rozdziale: 8. Etap 7: eksport do MP3"><ul><li><a href="#nv-spis-tresci">Powrót do spisu treści</a></li><li><a href="#nv-rozdzial-7-muzyka-na-cala-dlugosc-podcastu-bez-slyszalnych-ciec">Poprzedni rozdział: 7. Muzyka na całą długość podcastu, bez słyszalnych cięć</a></li><li><a href="#nv-rozdzial-9-markery-oznaczanie-miejsc-w-nagraniu">Następny rozdział: 9. Markery: oznaczanie miejsc w nagraniu</a></li></ul></nav></section><section aria-labelledby="nv-rozdzial-9-markery-oznaczanie-miejsc-w-nagraniu"><h2 id="nv-rozdzial-9-markery-oznaczanie-miejsc-w-nagraniu" tabindex="-1">9. Markery: oznaczanie miejsc w nagraniu</h2>
 <p>Marker to „pinezka" wstawiona w konkretnym miejscu na osi czasu, z własną nazwą — nie wpływa na dźwięk, służy tylko do szybkiego poruszania się po projekcie i zapamiętywania miejsc, do których chcesz wrócić: np. koniec intra, miejsce, gdzie ma wejść muzyka, fragment do ponownego przesłuchania, albo granice rozdziałów w dłuższym odcinku.</p>
 <ol>
-<li><strong>Dodanie markera:</strong> ustaw kursor w miejscu, które chcesz oznaczyć (<strong>Ctrl+J</strong>, czas, Enter — albo zwykłym poruszaniem się po osi, rozdział 3.5), i naciśnij <strong>Shift+M</strong>. Otwiera się okno z polem nazwy. Wpisz nazwę (np. <strong>koniec intra</strong>) i zatwierdź <strong>Enter</strong> (marker zostaje dodany w miejscu kursora, z tą nazwą). <strong>Escape</strong> zamiast Enter anuluje, marker nie powstaje.</li>
-<li><strong>Nawigacja do konkretnego markera:</strong> klawisze <strong>1–0</strong> w górnym rzędzie klawiatury (nie na klawiaturze numerycznej) przenoszą kursor od razu do markera o tym numerze (1 do 10).</li>
-<li><strong>Nawigacja do poprzedniego/następnego markera</strong> (działa też powyżej numeru 10): klawisz <strong>średnik ( ; )</strong> i <strong>apostrof ( ' )</strong> — jeden idzie do poprzedniego markera, drugi do następnego (sprawdź u siebie, który jest który, bo zależy to od układu klawiatury).</li>
-<li><strong>Edycja nazwy albo pozycji markera:</strong> przejdź do niego (punkt 2 lub 3) i naciśnij ponownie <strong>Shift+M</strong> — otwiera się to samo okno co przy dodawaniu, z aktualną nazwą; popraw tekst, Enter.</li>
-<li><strong>Usunięcie markera:</strong> przejdź do niego klawiszem numerycznym (1–0) albo średnikiem/apostrofem, tak żeby kursor dokładnie na nim stanął, i naciśnij <strong>Delete</strong>. (Delete w REAPERZE działa zależnie od kontekstu: usuwa item, ścieżkę, zaznaczenie czasu albo marker — tu, stojąc dokładnie na markerze bez zaznaczonego itemu, usunie marker.)</li>
+<li><strong>Dodanie markera:</strong> ustaw kursor w miejscu, które chcesz oznaczyć (<strong>Ctrl+J</strong>, czas, Enter — albo zwykłym poruszaniem się po osi, rozdział 3.5), i naciśnij <strong>M</strong>. Marker powstaje natychmiast, bez żadnego okna, z kolejnym numerem (1, 2, 3...) jako tymczasową nazwą — <strong>Potwierdzone w praktyce.</strong></li>
+<li><strong>Nawigacja do konkretnego markera:</strong> klawisze <strong>1–0</strong> w górnym rzędzie klawiatury (nie na klawiaturze numerycznej) przenoszą kursor od razu do markera o tym numerze (1 do 10) — <strong>Potwierdzone w praktyce.</strong></li>
+<li><strong>Nawigacja do poprzedniego/następnego markera:</strong> w samym REAPERZE (bez dodatków typu OSARA) nie ma domyślnego skrótu klawiszowego na to — trzeba go sobie przypisać w Action List (szukaj akcji „Markers: Go to previous marker/region" i „...next marker/region") albo klikać strzałki obok pola czasu w transporcie. Jeśli korzystasz z OSARA, może ona mieć własny, inny domyślny skrót — sprawdź u siebie w Action List.</li>
+<li><strong>Edycja nazwy markera:</strong> przejdź do niego (punkt 2) tak, żeby kursor stanął dokładnie na markerze, i naciśnij <strong>Shift+M</strong> — otwiera się okno „Edit Marker" z polem nazwy (i dodatkowo ID, Lane, pozycja, kolor); popraw tekst, <strong>Enter</strong> zatwierdza, <strong>Escape</strong> anuluje — <strong>Potwierdzone w praktyce.</strong></li>
+<li><strong>Usunięcie markera:</strong> przejdź do niego klawiszem numerycznym (1–0), tak żeby kursor dokładnie na nim stanął, i naciśnij <strong>Delete</strong>. (Delete w REAPERZE działa zależnie od kontekstu: usuwa item, ścieżkę, zaznaczenie czasu albo marker — tu, stojąc dokładnie na markerze bez zaznaczonego itemu, usunie marker.) — <strong>Potwierdzone w praktyce.</strong></li>
 </ol>
 <p>Markery nie mają wpływu na eksportowany plik — to wyłącznie pomoc nawigacyjna w samym REAPERZE, więc możesz ich używać swobodnie, bez obawy, że coś zepsują w gotowym nagraniu.</p>
 <nav class="chapnav" aria-label="Nawigacja po rozdziale: 9. Markery: oznaczanie miejsc w nagraniu"><ul><li><a href="#nv-spis-tresci">Powrót do spisu treści</a></li><li><a href="#nv-rozdzial-8-etap-7-eksport-do-mp3">Poprzedni rozdział: 8. Etap 7: eksport do MP3</a></li><li><a href="#nv-rozdzial-10-sciaga-caly-podcast-w-skrocie">Następny rozdział: 10. Ściąga: cały podcast w skrócie</a></li></ul></nav></section><section aria-labelledby="nv-rozdzial-10-sciaga-caly-podcast-w-skrocie"><h2 id="nv-rozdzial-10-sciaga-caly-podcast-w-skrocie" tabindex="-1">10. Ściąga: cały podcast w skrócie</h2>
@@ -595,8 +595,8 @@ img.fig { display:block; max-width:100%; height:auto; border:3px solid var(--img
 <li>Fade: Ctrl+J, Ctrl+Alt+I; Ctrl+J, Ctrl+Alt+O.</li>
 <li>Długi podcast: F4 „loop source" (enabled), kursor na koniec mowy, Shift+Win+. na itemie muzyki.</li>
 <li>Ctrl+Alt+R, nazwa, Format → MP3, Render 1 file, Enter.</li>
-<li>FX chain na inną ścieżkę: w oknie FX Ctrl+A, Ctrl+C, na nowej ścieżce F → Esc (puste okno FX) → Ctrl+V. Zapis na stałe: Ctrl+S w oknie FX.</li>
-<li>Marker: Shift+M (dodaj/edytuj nazwę, Enter), 1–0 (skok do markera 1–10), średnik/apostrof (poprzedni/następny), Delete (usuń, stojąc na markerze).</li>
+<li>FX chain na inną ścieżkę: w oknie FX Ctrl+A, Ctrl+C, na nowej ścieżce F, dodaj dowolną wtyczkę i od razu Delete (puste okno FX), Ctrl+V. Zapis na stałe: Ctrl+S w oknie FX. Wczytanie: Apps → FX chains → Load FX chain.</li>
+<li>Marker: M (dodaj natychmiast), Shift+M stojąc na markerze (edytuj nazwę, Enter), 1–0 (skok do markera 1–10), Delete stojąc na markerze (usuń).</li>
 </ol>
 <nav class="chapnav" aria-label="Nawigacja po rozdziale: 10. Ściąga: cały podcast w skrócie"><ul><li><a href="#nv-spis-tresci">Powrót do spisu treści</a></li><li><a href="#nv-rozdzial-9-markery-oznaczanie-miejsc-w-nagraniu">Poprzedni rozdział: 9. Markery: oznaczanie miejsc w nagraniu</a></li><li><a href="#nv-rozdzial-11-rozwiazywanie-problemow">Następny rozdział: 11. Rozwiązywanie problemów</a></li></ul></nav></section><section aria-labelledby="nv-rozdzial-11-rozwiazywanie-problemow"><h2 id="nv-rozdzial-11-rozwiazywanie-problemow" tabindex="-1">11. Rozwiązywanie problemów</h2>
 <ul>
@@ -961,8 +961,8 @@ img.fig { display:block; max-width:100%; height:auto; border:3px solid var(--img
 <ol>
 <li>Otwórz okno FX ścieżki ze skończonym łańcuchem (klik na nagłówku ścieżki, <strong>F</strong>). Na liście wtyczek po lewej stronie okna zaznacz wszystkie: kliknij pierwszą, przytrzymaj <strong>Shift</strong> i kliknij ostatnią (albo naciśnij <strong>Ctrl+A</strong>, gdy fokus jest na liście).</li>
 <li>Naciśnij <strong>Ctrl+C</strong> — kopiuje zaznaczone wtyczki do schowka.</li>
-<li>Otwórz okno FX ścieżki docelowej (klik na nagłówku, <strong>F</strong>; jeśli ścieżka nie ma jeszcze żadnych efektów, zamknij od razu okno „Add FX" przyciskiem <strong>X</strong>, żeby zostać w pustym oknie FX).</li>
-<li>Kliknij w pustym obszarze listy wtyczek i naciśnij <strong>Ctrl+V</strong> — wkleja cały skopiowany łańcuch razem z ustawieniami.</li>
+<li>Otwórz okno FX ścieżki docelowej (klik na nagłówku, <strong>F</strong>). Jeśli ścieżka nie ma jeszcze żadnych efektów, REAPER od razu otworzy też okno „Add FX" na wierzchu — <strong>uwaga: zamknięcie go przyciskiem X albo Cancel zamyka całe okno FX razem z nim, a nie tylko „Add FX"</strong>. Żeby zostać w pustym, ale otwartym oknie FX, najprościej dodać w ten sposób jakąkolwiek wtyczkę (np. wpisz jej nazwę i kliknij <strong>Add</strong>), a potem zaznaczyć ją na liście i od razu usunąć klawiszem <strong>Delete</strong> — okno FX zostaje otwarte i puste, gotowe do wklejenia. <strong>Potwierdzone w praktyce.</strong></li>
+<li>Kliknij w pustym obszarze listy wtyczek i naciśnij <strong>Ctrl+V</strong> — wkleja cały skopiowany łańcuch razem z ustawieniami. <strong>Potwierdzone w praktyce.</strong></li>
 </ol>
 <p><strong>Zapisanie łańcucha na stałe (do użycia w innych projektach):</strong></p>
 <ol>
@@ -972,7 +972,7 @@ img.fig { display:block; max-width:100%; height:auto; border:3px solid var(--img
 <p><strong>Wczytanie zapisanego łańcucha:</strong></p>
 <ul>
 <li>W oknie „Add FX" (ten sam ekran, co przy dodawaniu pojedynczej wtyczki — rozdział 4.1) wpisz w polu wyszukiwania nazwę zapisanego łańcucha — zwykle pojawia się na liście wyników obok zwykłych wtyczek. Kliknij go i <strong>Add</strong>, tak samo jak zwykłą wtyczkę.</li>
-<li>Alternatywnie: kliknij prawym przyciskiem myszy w pustym miejscu listy wtyczek w oknie FX i poszukaj w menu kontekstowym pozycji w stylu <strong>„Load FX chain..."</strong> — otworzy się okno wyboru pliku, w którym wskazujesz zapisany <code>.RfxChain</code>.</li>
+<li>Alternatywnie: kliknij prawym przyciskiem myszy w pustym miejscu listy wtyczek w oknie FX, wejdź w podmenu <strong>„FX chains"</strong>, a w nim kliknij <strong>„Load FX chain..."</strong> — otworzy się okno wyboru pliku, w którym wskazujesz zapisany <code>.RfxChain</code>. W tym samym podmenu „FX chains" znajdziesz też „Save selected FX as chain..." i „Save all FX as chain..." — alternatywę dla zwykłego Ctrl+S z punktu wyżej. <strong>Potwierdzone w praktyce: pozycja jest w podmenu, nie bezpośrednio w menu głównym.</strong></li>
 </ul>
 <p><strong>Usunięcie pojedynczej wtyczki z łańcucha:</strong> kliknij ją na liście w oknie FX i naciśnij <strong>Delete</strong>.</p>
 <p><strong>Tymczasowe wyłączenie wtyczki bez usuwania jej z łańcucha:</strong> w oknie samej wtyczki odznacz checkbox <strong>„FX Active"</strong> — dźwięk przechodzi przez nią bez przetwarzania, a ustawienia zostają zapamiętane na wypadek, gdybyś chciał ją z powrotem włączyć.</p>
@@ -1124,13 +1124,13 @@ img.fig { display:block; max-width:100%; height:auto; border:3px solid var(--img
 <p>Marker to „pinezka" wstawiona w konkretnym miejscu na osi czasu, z własną nazwą — nie wpływa na dźwięk, służy tylko do szybkiego poruszania się po projekcie i zapamiętywania miejsc, do których chcesz wrócić: np. koniec intra, miejsce, gdzie ma wejść muzyka, fragment do ponownego przesłuchania, albo granice rozdziałów w dłuższym odcinku.</p>
 <ol>
 <li>
-<p><strong>Dodanie markera:</strong> kliknij na fali dźwiękowej w miejscu, które chcesz oznaczyć — ustawi tam kursor — i naciśnij <strong>Shift+M</strong>. Otwiera się okno z polem nazwy. Wpisz nazwę (np. <strong>koniec intra</strong>) i kliknij <strong>OK</strong> albo naciśnij <strong>Enter</strong>. Marker pojawi się jako podpisana flaga na cienkim pasku tuż nad obszarem ścieżek.</p>
+<p><strong>Dodanie markera:</strong> kliknij na fali dźwiękowej w miejscu, które chcesz oznaczyć — ustawi tam kursor — i naciśnij <strong>M</strong>. Marker powstaje natychmiast, bez żadnego okna, z kolejnym numerem jako tymczasową nazwą; pojawia się jako flaga na cienkim pasku tuż nad obszarem ścieżek. <strong>Potwierdzone w praktyce.</strong></p>
 <p>Alternatywnie z myszą bez skrótu: kliknij prawym przyciskiem na pasku markerów (ten sam cienki pasek nad ścieżkami, tuż pod linijką czasu) w wybranym miejscu i wybierz z menu kontekstowego pozycję dotyczącą wstawienia markera w tym miejscu.</p>
 </li>
 <li>
-<p><strong>Nawigacja:</strong> klawisze <strong>1–0</strong> w górnym rzędzie klawiatury przenoszą od razu do markera o danym numerze (1–10). Klawisze <strong>średnik ( ; )</strong> i <strong>apostrof ( ' )</strong> idą do poprzedniego/następnego markera (działa też powyżej numeru 10). Można też po prostu kliknąć na fladze markera myszą.</p>
+<p><strong>Nawigacja:</strong> klawisze <strong>1–0</strong> w górnym rzędzie klawiatury przenoszą od razu do markera o danym numerze (1–10) — <strong>potwierdzone w praktyce.</strong> Samego REAPERA (bez dodatków) nie ma domyślnego skrótu klawiszowego na „poprzedni/następny marker" — najprościej po prostu kliknąć flagę markera myszą; skrót dla klawiatury da się przypisać samemu w Action List.</p>
 </li>
-<li><strong>Zmiana nazwy markera:</strong> kliknij dwukrotnie na jego nazwie na pasku markerów — otworzy się pole do edycji tekstu. Popraw nazwę, <strong>Enter</strong>.</li>
+<li><strong>Zmiana nazwy markera:</strong> kliknij dwukrotnie na jego nazwie na pasku markerów — otworzy się pole do edycji tekstu (to samo okno „Edit Marker", które otwiera też <strong>Shift+M</strong> naciśnięte, gdy kursor stoi dokładnie na markerze). Popraw nazwę, <strong>Enter</strong>.</li>
 <li><strong>Przesunięcie markera:</strong> przeciągnij jego flagę myszą w nowe miejsce na pasku.</li>
 <li><strong>Usunięcie markera:</strong> przytrzymaj <strong>Alt</strong> i kliknij na fladze markera — usuwa się od razu, bez okna potwierdzenia.</li>
 </ol>
@@ -1148,7 +1148,7 @@ img.fig { display:block; max-width:100%; height:auto; border:3px solid var(--img
 <li>Długi podcast: w oknie właściwości muzyki zaznacz <strong>Loop source</strong>, ustaw <strong>Length</strong> na długość podcastu.</li>
 <li><strong>Ctrl+Alt+R</strong> (render), nazwa pliku, Format → <strong>MP3</strong>, <strong>Postprocess</strong> (Normalize −16 LUFS-I, Brickwall limit −1 dB), <strong>Render 1 file</strong>.</li>
 <li>FX chain na inną ścieżkę: w oknie FX zaznacz wtyczki, <strong>Ctrl+C</strong>, na nowej ścieżce otwórz puste okno FX, <strong>Ctrl+V</strong>. Zapis na stałe: <strong>Ctrl+S</strong> w oknie FX.</li>
-<li>Marker: klik na fali + <strong>Shift+M</strong> (nazwa, Enter), klik na fladze albo klawisze <strong>1–0</strong> / średnik / apostrof (nawigacja), dwuklik na nazwie (zmiana), <strong>Alt+klik</strong> (usuń).</li>
+<li>Marker: klik na fali + <strong>M</strong> (dodaj), klik na fladze albo klawisze <strong>1–0</strong> (nawigacja), dwuklik na nazwie albo Shift+M stojąc na markerze (zmiana nazwy), <strong>Alt+klik</strong> (usuń).</li>
 </ol>
 <nav class="chapnav" aria-label="Nawigacja po rozdziale: 10. Ściąga: cały podcast w skrócie"><ul><li><a href="#lv-spis-tresci">Powrót do spisu treści</a></li><li><a href="#lv-rozdzial-9-markery-oznaczanie-miejsc-w-nagraniu">Poprzedni rozdział: 9. Markery: oznaczanie miejsc w nagraniu</a></li><li><a href="#lv-rozdzial-11-rozwiazywanie-problemow">Następny rozdział: 11. Rozwiązywanie problemów</a></li></ul></nav></section><section aria-labelledby="lv-rozdzial-11-rozwiazywanie-problemow"><h2 id="lv-rozdzial-11-rozwiazywanie-problemow" tabindex="-1">11. Rozwiązywanie problemów</h2>
 <ul>

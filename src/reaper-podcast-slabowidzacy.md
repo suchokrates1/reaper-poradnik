@@ -271,8 +271,8 @@ Kolejność efektów na liście w oknie FX (po lewej) powinna wyglądać tak: Re
 
 1. Otwórz okno FX ścieżki ze skończonym łańcuchem (klik na nagłówku ścieżki, **F**). Na liście wtyczek po lewej stronie okna zaznacz wszystkie: kliknij pierwszą, przytrzymaj **Shift** i kliknij ostatnią (albo naciśnij **Ctrl+A**, gdy fokus jest na liście).
 2. Naciśnij **Ctrl+C** — kopiuje zaznaczone wtyczki do schowka.
-3. Otwórz okno FX ścieżki docelowej (klik na nagłówku, **F**; jeśli ścieżka nie ma jeszcze żadnych efektów, zamknij od razu okno „Add FX" przyciskiem **X**, żeby zostać w pustym oknie FX).
-4. Kliknij w pustym obszarze listy wtyczek i naciśnij **Ctrl+V** — wkleja cały skopiowany łańcuch razem z ustawieniami.
+3. Otwórz okno FX ścieżki docelowej (klik na nagłówku, **F**). Jeśli ścieżka nie ma jeszcze żadnych efektów, REAPER od razu otworzy też okno „Add FX" na wierzchu — **uwaga: zamknięcie go przyciskiem X albo Cancel zamyka całe okno FX razem z nim, a nie tylko „Add FX"**. Żeby zostać w pustym, ale otwartym oknie FX, najprościej dodać w ten sposób jakąkolwiek wtyczkę (np. wpisz jej nazwę i kliknij **Add**), a potem zaznaczyć ją na liście i od razu usunąć klawiszem **Delete** — okno FX zostaje otwarte i puste, gotowe do wklejenia. **Potwierdzone w praktyce.**
+4. Kliknij w pustym obszarze listy wtyczek i naciśnij **Ctrl+V** — wkleja cały skopiowany łańcuch razem z ustawieniami. **Potwierdzone w praktyce.**
 
 **Zapisanie łańcucha na stałe (do użycia w innych projektach):**
 
@@ -282,7 +282,7 @@ Kolejność efektów na liście w oknie FX (po lewej) powinna wyglądać tak: Re
 **Wczytanie zapisanego łańcucha:**
 
 - W oknie „Add FX" (ten sam ekran, co przy dodawaniu pojedynczej wtyczki — rozdział 4.1) wpisz w polu wyszukiwania nazwę zapisanego łańcucha — zwykle pojawia się na liście wyników obok zwykłych wtyczek. Kliknij go i **Add**, tak samo jak zwykłą wtyczkę.
-- Alternatywnie: kliknij prawym przyciskiem myszy w pustym miejscu listy wtyczek w oknie FX i poszukaj w menu kontekstowym pozycji w stylu **„Load FX chain..."** — otworzy się okno wyboru pliku, w którym wskazujesz zapisany `.RfxChain`.
+- Alternatywnie: kliknij prawym przyciskiem myszy w pustym miejscu listy wtyczek w oknie FX, wejdź w podmenu **„FX chains"**, a w nim kliknij **„Load FX chain..."** — otworzy się okno wyboru pliku, w którym wskazujesz zapisany `.RfxChain`. W tym samym podmenu „FX chains" znajdziesz też „Save selected FX as chain..." i „Save all FX as chain..." — alternatywę dla zwykłego Ctrl+S z punktu wyżej. **Potwierdzone w praktyce: pozycja jest w podmenu, nie bezpośrednio w menu głównym.**
 
 **Usunięcie pojedynczej wtyczki z łańcucha:** kliknij ją na liście w oknie FX i naciśnij **Delete**.
 
@@ -431,12 +431,12 @@ Eksport (render) to zapisanie całego podcastu — wszystkich ścieżek razem �
 
 Marker to „pinezka" wstawiona w konkretnym miejscu na osi czasu, z własną nazwą — nie wpływa na dźwięk, służy tylko do szybkiego poruszania się po projekcie i zapamiętywania miejsc, do których chcesz wrócić: np. koniec intra, miejsce, gdzie ma wejść muzyka, fragment do ponownego przesłuchania, albo granice rozdziałów w dłuższym odcinku.
 
-1. **Dodanie markera:** kliknij na fali dźwiękowej w miejscu, które chcesz oznaczyć — ustawi tam kursor — i naciśnij **Shift+M**. Otwiera się okno z polem nazwy. Wpisz nazwę (np. **koniec intra**) i kliknij **OK** albo naciśnij **Enter**. Marker pojawi się jako podpisana flaga na cienkim pasku tuż nad obszarem ścieżek.
+1. **Dodanie markera:** kliknij na fali dźwiękowej w miejscu, które chcesz oznaczyć — ustawi tam kursor — i naciśnij **M**. Marker powstaje natychmiast, bez żadnego okna, z kolejnym numerem jako tymczasową nazwą; pojawia się jako flaga na cienkim pasku tuż nad obszarem ścieżek. **Potwierdzone w praktyce.**
 
    Alternatywnie z myszą bez skrótu: kliknij prawym przyciskiem na pasku markerów (ten sam cienki pasek nad ścieżkami, tuż pod linijką czasu) w wybranym miejscu i wybierz z menu kontekstowego pozycję dotyczącą wstawienia markera w tym miejscu.
 
-2. **Nawigacja:** klawisze **1–0** w górnym rzędzie klawiatury przenoszą od razu do markera o danym numerze (1–10). Klawisze **średnik ( ; )** i **apostrof ( ' )** idą do poprzedniego/następnego markera (działa też powyżej numeru 10). Można też po prostu kliknąć na fladze markera myszą.
-3. **Zmiana nazwy markera:** kliknij dwukrotnie na jego nazwie na pasku markerów — otworzy się pole do edycji tekstu. Popraw nazwę, **Enter**.
+2. **Nawigacja:** klawisze **1–0** w górnym rzędzie klawiatury przenoszą od razu do markera o danym numerze (1–10) — **potwierdzone w praktyce.** Samego REAPERA (bez dodatków) nie ma domyślnego skrótu klawiszowego na „poprzedni/następny marker" — najprościej po prostu kliknąć flagę markera myszą; skrót dla klawiatury da się przypisać samemu w Action List.
+3. **Zmiana nazwy markera:** kliknij dwukrotnie na jego nazwie na pasku markerów — otworzy się pole do edycji tekstu (to samo okno „Edit Marker", które otwiera też **Shift+M** naciśnięte, gdy kursor stoi dokładnie na markerze). Popraw nazwę, **Enter**.
 4. **Przesunięcie markera:** przeciągnij jego flagę myszą w nowe miejsce na pasku.
 5. **Usunięcie markera:** przytrzymaj **Alt** i kliknij na fladze markera — usuwa się od razu, bez okna potwierdzenia.
 
@@ -455,7 +455,7 @@ Markery nie mają wpływu na eksportowany plik — to wyłącznie pomoc nawigacy
 9. Długi podcast: w oknie właściwości muzyki zaznacz **Loop source**, ustaw **Length** na długość podcastu.
 10. **Ctrl+Alt+R** (render), nazwa pliku, Format → **MP3**, **Postprocess** (Normalize −16 LUFS-I, Brickwall limit −1 dB), **Render 1 file**.
 11. FX chain na inną ścieżkę: w oknie FX zaznacz wtyczki, **Ctrl+C**, na nowej ścieżce otwórz puste okno FX, **Ctrl+V**. Zapis na stałe: **Ctrl+S** w oknie FX.
-12. Marker: klik na fali + **Shift+M** (nazwa, Enter), klik na fladze albo klawisze **1–0** / średnik / apostrof (nawigacja), dwuklik na nazwie (zmiana), **Alt+klik** (usuń).
+12. Marker: klik na fali + **M** (dodaj), klik na fladze albo klawisze **1–0** (nawigacja), dwuklik na nazwie albo Shift+M stojąc na markerze (zmiana nazwy), **Alt+klik** (usuń).
 
 ## 11. Rozwiązywanie problemów
 

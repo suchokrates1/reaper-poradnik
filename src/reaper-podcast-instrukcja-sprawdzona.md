@@ -211,8 +211,8 @@ ReaComp to kompresor: zmniejsza różnicę między cichymi a głośnymi fragment
 1. Zaznacz ścieżkę ze skończonym łańcuchem (np. Mowa) i otwórz jej okno FX (**F**). Fokus stoi na liście wtyczek.
 2. **Ctrl+A**: zaznacza wszystkie wtyczki na liście (NVDA: „wszystko zaznaczone" albo podobny komunikat).
 3. **Ctrl+C**: kopiuje zaznaczone wtyczki do schowka (NVDA: „skopiowano" / „copied").
-4. Zaznacz ścieżkę docelową, otwórz jej okno FX (**F** — jeśli ścieżka nie ma jeszcze żadnych wtyczek, zamknij od razu okno „Add FX" klawiszem **Esc**, żeby dostać się do pustego okna FX), fokus na liście wtyczek (pustej).
-5. **Ctrl+V**: wkleja cały skopiowany łańcuch razem z ustawieniami. NVDA potwierdza dodanie wtyczek, tak samo jak przy zwykłym dodawaniu.
+4. Zaznacz ścieżkę docelową, otwórz jej okno FX (**F**). Jeśli ścieżka nie ma jeszcze żadnych wtyczek, REAPER od razu otworzy też okno „Add FX" na wierzchu — **uwaga: Escape (albo Cancel) zamyka wtedy całe okno FX razem z nim, nie tylko „Add FX"**. Żeby zostać w pustym, ale otwartym oknie FX, najprościej dodać w ten sposób dowolną wtyczkę (wpisz jej nazwę w polu wyszukiwania, Enter), a zaraz potem zaznaczyć ją na liście i usunąć klawiszem **Delete** — okno FX zostaje otwarte i puste. Fokus zostaje na (teraz pustej) liście wtyczek.
+5. **Ctrl+V**: wkleja cały skopiowany łańcuch razem z ustawieniami. NVDA potwierdza dodanie wtyczek, tak samo jak przy zwykłym dodawaniu. **Cała ta sekwencja została sprawdzona na żywo w REAPERZE.**
 
 **Zapisanie łańcucha na stałe (do użycia w innych projektach):**
 
@@ -222,7 +222,7 @@ ReaComp to kompresor: zmniejsza różnicę między cichymi a głośnymi fragment
 **Wczytanie zapisanego łańcucha:**
 
 - Najprościej: w oknie „Add FX" (ten sam ekran, co przy dodawaniu pojedynczej wtyczki — rozdział 4.1) wpisz w polu wyszukiwania nazwę zapisanego łańcucha. Zwykle pojawia się na liście wyników obok zwykłych wtyczek — wybierz go tak samo (Strzałka w dół, Enter).
-- Jeśli go tam nie znajdziesz: w pustym oknie FX (albo na liście wtyczek) otwórz menu kontekstowe klawiszem **Apps** (albo Shift+F10) i poszukaj pozycji w stylu **„Load FX chain..."** — otworzy się okno wyboru pliku, w którym wskazujesz zapisany `.RfxChain`.
+- Jeśli go tam nie znajdziesz: na liście wtyczek w oknie FX otwórz menu kontekstowe klawiszem **Apps** (albo Shift+F10), wejdź w podmenu **„FX chains"**, a w nim wybierz **„Load FX chain..."** (skrót: Shift+Insert) — otworzy się okno wyboru pliku, w którym wskazujesz zapisany `.RfxChain`. W tym samym podmenu „FX chains" znajdziesz też „Save selected FX as chain..." i „Save all FX as chain..." — alternatywę dla zwykłego Ctrl+S z punktu wyżej. **Potwierdzone w praktyce: menu jest zagnieżdżone, nie jako pozycja bezpośrednio na pierwszym poziomie.**
 
 **Usunięcie pojedynczej wtyczki z łańcucha:** zaznacz ją na liście w oknie FX i naciśnij **Delete** (ta sama lista, ten sam klawisz, co przy innych elementach w REAPERZE).
 
@@ -332,11 +332,11 @@ Eksport (render) to zapisanie całego podcastu, czyli zmiksowania wszystkich śc
 
 Marker to „pinezka" wstawiona w konkretnym miejscu na osi czasu, z własną nazwą — nie wpływa na dźwięk, służy tylko do szybkiego poruszania się po projekcie i zapamiętywania miejsc, do których chcesz wrócić: np. koniec intra, miejsce, gdzie ma wejść muzyka, fragment do ponownego przesłuchania, albo granice rozdziałów w dłuższym odcinku.
 
-1. **Dodanie markera:** ustaw kursor w miejscu, które chcesz oznaczyć (**Ctrl+J**, czas, Enter — albo zwykłym poruszaniem się po osi, rozdział 3.5), i naciśnij **Shift+M**. Otwiera się okno z polem nazwy. Wpisz nazwę (np. **koniec intra**) i zatwierdź **Enter** (marker zostaje dodany w miejscu kursora, z tą nazwą). **Escape** zamiast Enter anuluje, marker nie powstaje.
-2. **Nawigacja do konkretnego markera:** klawisze **1–0** w górnym rzędzie klawiatury (nie na klawiaturze numerycznej) przenoszą kursor od razu do markera o tym numerze (1 do 10).
-3. **Nawigacja do poprzedniego/następnego markera** (działa też powyżej numeru 10): klawisz **średnik ( ; )** i **apostrof ( ' )** — jeden idzie do poprzedniego markera, drugi do następnego (sprawdź u siebie, który jest który, bo zależy to od układu klawiatury).
-4. **Edycja nazwy albo pozycji markera:** przejdź do niego (punkt 2 lub 3) i naciśnij ponownie **Shift+M** — otwiera się to samo okno co przy dodawaniu, z aktualną nazwą; popraw tekst, Enter.
-5. **Usunięcie markera:** przejdź do niego klawiszem numerycznym (1–0) albo średnikiem/apostrofem, tak żeby kursor dokładnie na nim stanął, i naciśnij **Delete**. (Delete w REAPERZE działa zależnie od kontekstu: usuwa item, ścieżkę, zaznaczenie czasu albo marker — tu, stojąc dokładnie na markerze bez zaznaczonego itemu, usunie marker.)
+1. **Dodanie markera:** ustaw kursor w miejscu, które chcesz oznaczyć (**Ctrl+J**, czas, Enter — albo zwykłym poruszaniem się po osi, rozdział 3.5), i naciśnij **M**. Marker powstaje natychmiast, bez żadnego okna, z kolejnym numerem (1, 2, 3...) jako tymczasową nazwą — **Potwierdzone w praktyce.**
+2. **Nawigacja do konkretnego markera:** klawisze **1–0** w górnym rzędzie klawiatury (nie na klawiaturze numerycznej) przenoszą kursor od razu do markera o tym numerze (1 do 10) — **Potwierdzone w praktyce.**
+3. **Nawigacja do poprzedniego/następnego markera:** w samym REAPERZE (bez dodatków typu OSARA) nie ma domyślnego skrótu klawiszowego na to — trzeba go sobie przypisać w Action List (szukaj akcji „Markers: Go to previous marker/region" i „...next marker/region") albo klikać strzałki obok pola czasu w transporcie. Jeśli korzystasz z OSARA, może ona mieć własny, inny domyślny skrót — sprawdź u siebie w Action List.
+4. **Edycja nazwy markera:** przejdź do niego (punkt 2) tak, żeby kursor stanął dokładnie na markerze, i naciśnij **Shift+M** — otwiera się okno „Edit Marker" z polem nazwy (i dodatkowo ID, Lane, pozycja, kolor); popraw tekst, **Enter** zatwierdza, **Escape** anuluje — **Potwierdzone w praktyce.**
+5. **Usunięcie markera:** przejdź do niego klawiszem numerycznym (1–0), tak żeby kursor dokładnie na nim stanął, i naciśnij **Delete**. (Delete w REAPERZE działa zależnie od kontekstu: usuwa item, ścieżkę, zaznaczenie czasu albo marker — tu, stojąc dokładnie na markerze bez zaznaczonego itemu, usunie marker.) — **Potwierdzone w praktyce.**
 
 Markery nie mają wpływu na eksportowany plik — to wyłącznie pomoc nawigacyjna w samym REAPERZE, więc możesz ich używać swobodnie, bez obawy, że coś zepsują w gotowym nagraniu.
 
@@ -352,8 +352,8 @@ Markery nie mają wpływu na eksportowany plik — to wyłącznie pomoc nawigacy
 8. Fade: Ctrl+J, Ctrl+Alt+I; Ctrl+J, Ctrl+Alt+O.
 9. Długi podcast: F4 „loop source" (enabled), kursor na koniec mowy, Shift+Win+. na itemie muzyki.
 10. Ctrl+Alt+R, nazwa, Format → MP3, Render 1 file, Enter.
-11. FX chain na inną ścieżkę: w oknie FX Ctrl+A, Ctrl+C, na nowej ścieżce F → Esc (puste okno FX) → Ctrl+V. Zapis na stałe: Ctrl+S w oknie FX.
-12. Marker: Shift+M (dodaj/edytuj nazwę, Enter), 1–0 (skok do markera 1–10), średnik/apostrof (poprzedni/następny), Delete (usuń, stojąc na markerze).
+11. FX chain na inną ścieżkę: w oknie FX Ctrl+A, Ctrl+C, na nowej ścieżce F, dodaj dowolną wtyczkę i od razu Delete (puste okno FX), Ctrl+V. Zapis na stałe: Ctrl+S w oknie FX. Wczytanie: Apps → FX chains → Load FX chain.
+12. Marker: M (dodaj natychmiast), Shift+M stojąc na markerze (edytuj nazwę, Enter), 1–0 (skok do markera 1–10), Delete stojąc na markerze (usuń).
 
 ## 11. Rozwiązywanie problemów
 
