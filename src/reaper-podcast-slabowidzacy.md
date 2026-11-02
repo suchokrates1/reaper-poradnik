@@ -263,6 +263,31 @@ Kolejność efektów na liście w oknie FX (po lewej) powinna wyglądać tak: Re
 
 ![Lista czterech efektów na ścieżce Mowa: ReaFir, ReaGate, ReaEQ, ReaComp](figs/comp.jpg)
 
+### 4.6 Łańcuchy efektów (FX chains): kopiowanie, zapisywanie, wczytywanie
+
+Łańcuch efektów (FX chain) to cały zestaw wtyczek ze ścieżki — np. ReaFir + ReaGate + ReaEQ + ReaComp razem z ich ustawieniami — zapisany jako jedna całość. Dzięki temu nie trzeba za każdym razem dodawać i ustawiać czterech wtyczek z osobna: albo kopiujesz gotowy łańcuch na inną ścieżkę w tym samym projekcie, albo zapisujesz go raz na dysk i wczytujesz w dowolnym innym projekcie.
+
+**Szybkie skopiowanie łańcucha na inną ścieżkę (bez zapisywania pliku):**
+
+1. Otwórz okno FX ścieżki ze skończonym łańcuchem (klik na nagłówku ścieżki, **F**). Na liście wtyczek po lewej stronie okna zaznacz wszystkie: kliknij pierwszą, przytrzymaj **Shift** i kliknij ostatnią (albo naciśnij **Ctrl+A**, gdy fokus jest na liście).
+2. Naciśnij **Ctrl+C** — kopiuje zaznaczone wtyczki do schowka.
+3. Otwórz okno FX ścieżki docelowej (klik na nagłówku, **F**; jeśli ścieżka nie ma jeszcze żadnych efektów, zamknij od razu okno „Add FX" przyciskiem **X**, żeby zostać w pustym oknie FX).
+4. Kliknij w pustym obszarze listy wtyczek i naciśnij **Ctrl+V** — wkleja cały skopiowany łańcuch razem z ustawieniami.
+
+**Zapisanie łańcucha na stałe (do użycia w innych projektach):**
+
+1. W oknie FX zaznacz wtyczki do zapisania (jak wyżej: klik + Shift+klik, albo Ctrl+A dla całego łańcucha).
+2. Naciśnij **Ctrl+S** — otwiera się okno zapisu łańcucha. Wpisz nazwę (np. `Mowa-podcast`) i zapisz — REAPER zachowuje plik `.RfxChain` w swoim folderze z łańcuchami.
+
+**Wczytanie zapisanego łańcucha:**
+
+- W oknie „Add FX" (ten sam ekran, co przy dodawaniu pojedynczej wtyczki — rozdział 4.1) wpisz w polu wyszukiwania nazwę zapisanego łańcucha — zwykle pojawia się na liście wyników obok zwykłych wtyczek. Kliknij go i **Add**, tak samo jak zwykłą wtyczkę.
+- Alternatywnie: kliknij prawym przyciskiem myszy w pustym miejscu listy wtyczek w oknie FX i poszukaj w menu kontekstowym pozycji w stylu **„Load FX chain..."** — otworzy się okno wyboru pliku, w którym wskazujesz zapisany `.RfxChain`.
+
+**Usunięcie pojedynczej wtyczki z łańcucha:** kliknij ją na liście w oknie FX i naciśnij **Delete**.
+
+**Tymczasowe wyłączenie wtyczki bez usuwania jej z łańcucha:** w oknie samej wtyczki odznacz checkbox **„FX Active"** — dźwięk przechodzi przez nią bez przetwarzania, a ustawienia zostają zapamiętane na wypadek, gdybyś chciał ją z powrotem włączyć.
+
 ## 5. Ścieżka z muzyką, pozycja względem mowy i autoduck (sidechain)
 
 Autoduck (sidechain) to automatyczne przyciszanie muzyki, gdy ktoś mówi: kompresor na ścieżce muzyki „podsłuchuje” ścieżkę mowy i przycisza muzykę, kiedy wykryje mowę.
@@ -281,6 +306,8 @@ Autoduck (sidechain) to automatyczne przyciszanie muzyki, gdy ktoś mówi: kompr
 4. Muzyka pojawi się na ścieżce jako nowy fragment.
 
    ![Zaimportowany fragment muzyki na ścieżce](figs/imported.jpg)
+
+**Wariant: wklejenie pliku ze schowka (Ctrl+V).** Jeśli masz plik audio skopiowany w Eksploratorze Windows (zaznacz plik, **Ctrl+C**), możesz go wkleić na ścieżkę bez okna importu: kliknij na ścieżkę docelową w miejscu, gdzie ma się zacząć fragment, i naciśnij **Ctrl+V** w oknie głównym REAPERA (nie w Eksploratorze). Plik ląduje na ścieżce tak samo, jak przy imporcie — to po prostu krótsza droga, gdy masz plik akurat skopiowany. Ta sama sztuczka działa też do szybkiego powielenia istniejącego fragmentu w projekcie: kliknij na nim, **Ctrl+C**, kliknij w nowym miejscu (na tej samej albo innej ścieżce), **Ctrl+V**.
 
 ### 5.2 Ustawienie pozycji mowy względem muzyki
 
@@ -400,7 +427,22 @@ Eksport (render) to zapisanie całego podcastu — wszystkich ścieżek razem �
 
     ![Zakończony render z widoczną informacją Finished](figs/finished.jpg)
 
-## 9. Ściąga: cały podcast w skrócie
+## 9. Markery: oznaczanie miejsc w nagraniu
+
+Marker to „pinezka" wstawiona w konkretnym miejscu na osi czasu, z własną nazwą — nie wpływa na dźwięk, służy tylko do szybkiego poruszania się po projekcie i zapamiętywania miejsc, do których chcesz wrócić: np. koniec intra, miejsce, gdzie ma wejść muzyka, fragment do ponownego przesłuchania, albo granice rozdziałów w dłuższym odcinku.
+
+1. **Dodanie markera:** kliknij na fali dźwiękowej w miejscu, które chcesz oznaczyć — ustawi tam kursor — i naciśnij **Shift+M**. Otwiera się okno z polem nazwy. Wpisz nazwę (np. **koniec intra**) i kliknij **OK** albo naciśnij **Enter**. Marker pojawi się jako podpisana flaga na cienkim pasku tuż nad obszarem ścieżek.
+
+   Alternatywnie z myszą bez skrótu: kliknij prawym przyciskiem na pasku markerów (ten sam cienki pasek nad ścieżkami, tuż pod linijką czasu) w wybranym miejscu i wybierz z menu kontekstowego pozycję dotyczącą wstawienia markera w tym miejscu.
+
+2. **Nawigacja:** klawisze **1–0** w górnym rzędzie klawiatury przenoszą od razu do markera o danym numerze (1–10). Klawisze **średnik ( ; )** i **apostrof ( ' )** idą do poprzedniego/następnego markera (działa też powyżej numeru 10). Można też po prostu kliknąć na fladze markera myszą.
+3. **Zmiana nazwy markera:** kliknij dwukrotnie na jego nazwie na pasku markerów — otworzy się pole do edycji tekstu. Popraw nazwę, **Enter**.
+4. **Przesunięcie markera:** przeciągnij jego flagę myszą w nowe miejsce na pasku.
+5. **Usunięcie markera:** przytrzymaj **Alt** i kliknij na fladze markera — usuwa się od razu, bez okna potwierdzenia.
+
+Markery nie mają wpływu na eksportowany plik — to wyłącznie pomoc nawigacyjna w samym REAPERZE, więc możesz ich używać swobodnie, bez obawy, że coś zepsują w gotowym nagraniu.
+
+## 10. Ściąga: cały podcast w skrócie
 
 1. **Track → Insert new track** (albo **Ctrl+T**), dwuklik na nazwie → „Mowa”, Enter. **F7** (uzbrojenie), **F8** dwa razy (wyłącz podsłuch), **R** (start nagrania). Najpierw 3–5 s ciszy, potem mowa. **Spacja** (stop), **Save All**.
 2. Klik na fali dźwiękowej w miejscu pierwszego słowa, **S** (cisza jako osobny fragment; jeśli S nic nie robi — **A**). Dalsze cięcia tak samo. Usuwanie fragmentu: klik na nim, **Delete**.
@@ -412,8 +454,10 @@ Eksport (render) to zapisanie całego podcastu — wszystkich ścieżek razem �
 8. Fade: dwuklik na fragmencie muzyki → pola Fade in / Fade out w oknie właściwości (albo kursor + **Ctrl+Alt+I** / **Ctrl+Alt+O**).
 9. Długi podcast: w oknie właściwości muzyki zaznacz **Loop source**, ustaw **Length** na długość podcastu.
 10. **Ctrl+Alt+R** (render), nazwa pliku, Format → **MP3**, **Postprocess** (Normalize −16 LUFS-I, Brickwall limit −1 dB), **Render 1 file**.
+11. FX chain na inną ścieżkę: w oknie FX zaznacz wtyczki, **Ctrl+C**, na nowej ścieżce otwórz puste okno FX, **Ctrl+V**. Zapis na stałe: **Ctrl+S** w oknie FX.
+12. Marker: klik na fali + **Shift+M** (nazwa, Enter), klik na fladze albo klawisze **1–0** / średnik / apostrof (nawigacja), dwuklik na nazwie (zmiana), **Alt+klik** (usuń).
 
-## 10. Rozwiązywanie problemów
+## 11. Rozwiązywanie problemów
 
 - **Fragment „zniknął" z osi:** naciśnij **Ctrl+Z**, żeby cofnąć ostatnią zmianę, i sprawdź, czy przypadkiem nie przesunąłeś lub nie usunąłeś go przez pomyłkę.
 - **Przeciąganie rogu fragmentu myszą zamiast fade zrobiło coś innego** (przesunęło lub zmieniło rozmiar całego fragmentu): cofnij **Ctrl+Z** i użyj pól Fade in / Fade out w oknie „Media Item Properties” (dwuklik na fragmencie) — to pewniejszy sposób niż przeciąganie uchwytu myszą.

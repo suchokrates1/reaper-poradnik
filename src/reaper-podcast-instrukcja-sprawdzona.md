@@ -4,8 +4,7 @@ Instrukcja jest sprawdzona w praktyce: REAPER 7.82, OSARA, NVDA (polski), Window
 
 ## 0. Zasady, które obowiązują w całej instrukcji
 
-- **Tab** w oknie wtyczki idzie po kontrolkach. Liczę Taby **od listy wtyczek** (czyli od pozycji „List1, lista, VST: …" po otwarciu okna FX). Pierwszy Tab z listy trafia w pole komentarza.
-- **Jak czytać opisy Tabów.** Kroki są zapisane jako lista czynności. Gdy trzeba przejść przez wiele kontrolek, jest osobny krok: „Przechodzimy Tabem N razy przez: …" (to lista kontrolek, których nie ruszamy, wypisana po przecinku). Kolejny krok mówi, **do czego dochodzimy**: podaje, co dokładnie powie NVDA, i co wtedy robisz. **Jeżeli nie chcesz słyszeć, przez jakie opcje trzeba przejść, po prostu pomijaj kroki zaczynające się od „Przechodzimy przez". Kolejny krok zawsze mówi, co jest celem.** Liczbę Tabów podaję po to, żebyś mógł zliczyć je po cichu albo sprawdzić, czy nie zabłądziłeś.
+- **Tab** w oknie wtyczki (albo w innym oknie z wieloma polami) idzie po kolei po kontrolkach. **W tej instrukcji nie liczymy, który to Tab z kolei.** Zamiast tego każdy krok mówi: „Tab, aż usłyszysz: «nazwa kontrolki»" — naciskasz Tab tyle razy, ile trzeba, i słuchasz, czy NVDA przeczytała już szukaną nazwę; po drodze mijasz inne kontrolki (komentarz, presety, suwaki), których nie ruszamy — nie trzeba zapamiętywać, co to za kontrolki, wystarczy je przeskoczyć. **Shift+Tab** cofa tą samą drogą, więc jeśli przejdziesz za daleko, po prostu wróć o jeden i sprawdź, co czyta NVDA.
 - **Wartość liczbową** wpisujesz tak: Tab do pola edycji (NVDA: „pole edycji, zaznaczone …"), wpisujesz liczbę (zastępuje zaznaczoną), **Enter**. Enter nic nie mówi. Sprawdzenie: **Shift+Tab** na suwak, NVDA czyta nową wartość.
 - **Ctrl+Shift+J** = gdzie jest kursor i czy gra. **Ctrl+Shift+Space** = co jest zaznaczone (item, zakres czasu).
 - **Ctrl+Z** cofa. Jeśli coś pójdzie nie tak, cofaj i sprawdzaj Ctrl+Shift+Space.
@@ -120,7 +119,7 @@ Wtyczka (efekt, FX) to program, który przetwarza dźwięk na ścieżce. Dodajes
 3. Naciśnij **Strzałkę w dół**. To przenosi zaznaczenie z pola wyszukiwania na listę wyników. NVDA czyta: **„List1, lista, ReaFir (FFT EQ+Dynamics Processor) (Cockos), 1 z 1"**. Sprawdź, że to ta wtyczka, o którą chodzi (przy kilku wynikach Strzałką w dół wybierasz właściwy).
 4. **Enter**. Pojawia się okno „FX: Track 1 "Mowa"" z fokusem na liście: NVDA „List1, lista, VST: ReaFir (FFT EQ+Dynamics Processor) (Cockos), 1 z 1".
 5. Sprawdziłem też, że **sam Enter** zaraz po wpisaniu nazwy (bez Strzałki w dół) dodaje pierwszy pasujący wynik. Strzałka w dół jest jednak pewniejsza, bo widzisz, co zostanie dodane.
-6. **Dodanie kolejnej wtyczki** z okna FX: z listy **Shift+Tab dwa razy**. NVDA kolejno: „Remove, przycisk", potem „Add, przycisk". **Enter** → okno „Add FX to Track", wpisujesz nazwę, Strzałka w dół, Enter.
+6. **Dodanie kolejnej wtyczki** z okna FX: z listy wtyczek naciśnij **Shift+Tab, aż usłyszysz** „Add, przycisk" (po drodze usłyszysz jeszcze „Remove, przycisk" — to nie to). **Enter** → okno „Add FX to Track", wpisujesz nazwę, Strzałka w dół, Enter.
 7. **Esc** zamyka okno FX (NVDA: „trackview"). Gdy ścieżka ma już FX, **F** otwiera okno FX (z listą), a nie dodawanie.
 
 ### 4.2 ReaFIR (odszumianie), krok po kroku
@@ -138,36 +137,31 @@ ReaFIR w trybie „Subtract" działa tak: najpierw „słucha" samego szumu tła
 Teraz dodaj ReaFIR i ustaw tryb:
 
 1. Naciskamy **F**, wpisujemy **reafir**, **Strzałka w dół** (NVDA: „List1, lista, ReaFir (FFT EQ+Dynamics Processor) (Cockos), 1 z 1"), **Enter**. Otwiera się okno FX, fokus na liście wtyczek (NVDA: „List1, lista, VST: ReaFir …, 1 z 1").
-2. **Przechodzimy Tabem 18 razy przez:** pole komentarza, „Edit FX comment", listę presetów, „Preset and Performance Management", „Param", „2 in+out", „UI", „FX Active", wykres, „Reset", „Adjustment graph maximum", „Adjustment graph minimum", „FFT Size", listę jakości, „Show analysis floor", „Analysis Floor", „Reduce artifacts" i „Edit mode". Niczego tu nie zmieniamy.
-3. **Tab (19.). Dochodzimy do** „ReaFir, grupa", „Mode:, lista rozwijana, EQ, zwinięte". Naciskamy **Strzałkę w dół 4 razy**: NVDA kolejno „Gate", „Compressor", „Convolve L/R", **„Subtract"**. Zostawiamy Subtract (wybór zostaje po zejściu z listy).
-4. **Przechodzimy Tabem 2 razy przez:** „Output Gain (dB), suwak, +0.0" i „Output Gain (dB), pole edycji, zaznaczone +0.0".
-5. **Tab (22.). Dochodzimy do** **„Automatically build noise profile (enable during noise), pole wyboru, nieoznaczone"**. To jest nasz cel. Ten checkbox pojawia się dopiero w trybie Subtract. (Kolejny Tab to już „Metering:, lista rozwijana, Average", czyli za checkboxem.)
-6. **Spacja, Enter i NVDA+Enter nie przełączają tego checkboxa. Przełącza go Shift+Spacja** (NVDA: „oznaczone", ponowna Shift+Spacja: „nieoznaczone"). Sprawdzenie stanu: Shift+Tab i Tab z powrotem, NVDA czyta „oznaczone"/„nieoznaczone".
+2. Naciskaj **Tab, aż usłyszysz** „ReaFir, grupa", „Mode:, lista rozwijana, EQ, zwinięte" (po drodze mijasz pole komentarza, listę presetów i kilka innych kontrolek wtyczki — niczego tam nie zmieniamy). Na liście „Mode:" naciśnij **Strzałkę w dół 4 razy**: NVDA kolejno „Gate", „Compressor", „Convolve L/R", **„Subtract"**. Zostaw Subtract (wybór zostaje po zejściu z listy).
+3. Naciskaj **Tab dalej, aż usłyszysz** **„Automatically build noise profile (enable during noise), pole wyboru, nieoznaczone"** (po drodze: pole „Output Gain", suwak i pole edycji — pomijamy). To jest nasz cel. Ten checkbox pojawia się dopiero w trybie Subtract. (Kolejny Tab to już „Metering:, lista rozwijana, Average", czyli za checkboxem — jeśli go usłyszysz, cofnij się Shift+Tabem o jeden.)
+4. **Spacja, Enter i NVDA+Enter nie przełączają tego checkboxa. Przełącza go Shift+Spacja** (NVDA: „oznaczone", ponowna Shift+Spacja: „nieoznaczone"). Sprawdzenie stanu: Shift+Tab i Tab z powrotem, NVDA czyta „oznaczone"/„nieoznaczone".
 
 **Procedura zebrania profilu szumu (sprawdzona pomiarem):**
 
-1. Okno wtyczki jest otwarte, pętla ciszy ustawiona (patrz wyżej), fokus stoi na checkboxie „Automatically build noise profile". (Jeśli wyszedłeś z okna, wejdź ponownie przez **F** i dojdź Tabem do tego checkboxa, 22 Taby od listy.) Zaznacz go **Shift+Spacją** (NVDA: „oznaczone").
+1. Okno wtyczki jest otwarte, pętla ciszy ustawiona (patrz wyżej), fokus stoi na checkboxie „Automatically build noise profile". (Jeśli wyszedłeś z okna, wejdź ponownie przez **F** i dojdź Tabem do tego checkboxa — patrz wyżej: Tab, aż usłyszysz „Automatically build noise profile".) Zaznacz go **Shift+Spacją** (NVDA: „oznaczone").
 2. **Nie zamykaj okna wtyczki i nie wychodź z niego.** Naciśnij **Spacja**: w oknie FX klawisz Spacja uruchamia odtwarzanie projektu (NVDA: „play, repeat on"), czyli pętla ciszy gra, a profil szumu się buduje. Pozwól grać 5 do 10 sekund (kilka obiegów pętli). **Ctrl+Shift+J** działa także w oknie FX i mówi, gdzie jest kursor odtwarzania.
 3. **Spacja** zatrzymuje odtwarzanie (NVDA: „stop"). Natychmiast **odznacz** checkbox **Shift+Spacją** (NVDA: „nieoznaczone"). Od tej chwili profil jest zamrożony. **Dopiero teraz zamknij okno (Esc).** Jeśli zamkniesz okno przy zaznaczonym checkboxie, ReaFIR może dalej zbierać profil z całego odtwarzanego materiału, także z mowy, i mowa zacznie być wycinana (sprawdziłem: przy takim błędzie poziom mowy w okolicy 9 do 11 s spadł z −19 dB do −39 dB).
 4. **Wyłącz pętlę (Ctrl+R)** i odtwórz mowę. Pętla już nie jest potrzebna. Odszumianie działa na całym itemie i na całej ścieżce.
 5. **Wynik pomiaru** (plik testowy z dodanym różowym szumem na poziomie −44,9 dB): w ciszy po odszumieniu −119 dB, a mowa praktycznie bez zmian (−18,95 dB przed, −19,36 dB po).
 6. Zły profil (np. zebrany razem z mową): okno FX, **Shift+Tab** do listy wtyczek (NVDA: „List1, lista"), **Delete** usuwa zaznaczoną wtyczkę z łańcucha. Dodaj ReaFIR od nowa i powtórz procedurę.
 
-Jeśli suwak „Output Gain" przypadkiem zmieniłeś Strzałką (np. do −3.8), ustaw Tab 21 (pole edycji) na **0** i Enter.
+Jeśli suwak „Output Gain" przypadkiem zmieniłeś Strzałką (np. do −3.8): od checkboxa profilu cofnij się **Shift+Tab, aż usłyszysz** „Output Gain (dB), pole edycji" i ustaw tam **0**, **Enter**.
 
 ### 4.3 ReaGate (brama szumów)
 
 ReaGate to bramka szumów: gdy dźwięk jest cichszy od progu (np. szum między słowami), brama się zamyka i wycisza go; gdy mówisz, brama się otwiera.
 
 1. W oknie FX: z listy **Shift+Tab 2 razy** (NVDA „Remove", „Add"), **Enter**, wpisujemy **reagate**, **Strzałka w dół** (NVDA: „List1, lista, ReaGate (Cockos), 1 z 1"), **Enter**. NVDA: „VST: ReaGate (Cockos), 2 z 2".
-2. **Przechodzimy Tabem 9 razy przez:** pole komentarza, „Edit FX comment", presety, „Preset and Performance Management", „Param", „2/4 in 2 out", „UI", „FX Active" i „Threshold (dB), suwak" (przy nim NVDA mówi jeszcze „ReaGate, grupa").
-3. **Tab (10.). Dochodzimy do** „Threshold (dB), pole edycji, zaznaczone -inf". **Threshold** to próg: poniżej tego poziomu brama się zamyka. Wpisujemy **-50**, **Enter**.
-4. **Przechodzimy Tabem 5 razy przez:** „Pre-open (ms)" (suwak i pole edycji), „Attack (ms)" (suwak i pole edycji) i „Hold (ms), suwak".
-5. **Tab (16.). Dochodzimy do** „Hold (ms), pole edycji, zaznaczone 0". **Hold** to czas, jak długo brama zostaje otwarta po spadku poniżej progu, żeby nie uciąć końcówek słów. Wpisujemy **100**, **Enter**.
-6. **Przechodzimy Tabem 1 raz przez:** „Release (ms), suwak".
-7. **Tab (18.). Dochodzimy do** „Release (ms), pole edycji, zaznaczone 100". **Release** to czas płynnego domykania bramy. Wpisujemy **250**, **Enter**.
-8. Kontrola: Shift+Tab, NVDA „Release (ms), suwak, 250" (i dalej wstecz: „Threshold (dB), suwak, -50" po odpowiedniej liczbie Shift+Tabów).
-9. **-50 dB** to bezpieczny start (domyślnie „-inf" = brama zawsze otwarta). Jeśli ucina końcówki słów, obniż próg (np. −55).
+2. Naciskaj **Tab, aż usłyszysz** „Threshold (dB), pole edycji, zaznaczone -inf" (przy nim NVDA mówi jeszcze „ReaGate, grupa"; po drodze mijasz pole komentarza, presety i kilka innych kontrolek wtyczki — pomijamy je). **Threshold** to próg: poniżej tego poziomu brama się zamyka. Wpisz **-50**, **Enter**.
+3. Naciskaj **Tab dalej, aż usłyszysz** „Hold (ms), pole edycji, zaznaczone 0" (po drodze: Pre-open, Attack — pomijamy). **Hold** to czas, jak długo brama zostaje otwarta po spadku poniżej progu, żeby nie uciąć końcówek słów. Wpisz **100**, **Enter**.
+4. Naciskaj **Tab dalej, aż usłyszysz** „Release (ms), pole edycji, zaznaczone 100". **Release** to czas płynnego domykania bramy. Wpisz **250**, **Enter**.
+5. Kontrola: Shift+Tab, NVDA „Release (ms), suwak, 250" (kolejne Shift+Tab cofają do „Threshold (dB), suwak, -50").
+6. **-50 dB** to bezpieczny start (domyślnie „-inf" = brama zawsze otwarta). Jeśli ucina końcówki słów, obniż próg (np. −55).
 
 ### 4.4 ReaEQ (korekcja) — rozróżnienie męski/żeński głos
 
@@ -176,26 +170,23 @@ ReaEQ to korektor (equalizer): podbija lub obniża wybrane pasma częstotliwośc
 **Pasmo 1: filtr górnoprzepustowy (High Pass), wycina buczenie i dudnienie poniżej wskazanej częstotliwości.**
 
 1. W oknie FX: z listy **Shift+Tab 2 razy** („Remove", „Add"), **Enter**, wpisujemy **reaeq**, **Strzałka w dół** (NVDA „List1, lista, ReaEQ (Cockos) …, 1 z 1"), **Enter**.
-2. **Przechodzimy Tabem 8 razy przez:** pole komentarza, „Edit FX comment", presety, „Preset and Performance Management", „Param", „2 in+out", „UI" i „FX Active".
-3. **Tab (9.). Dochodzimy do** „Type:, lista rozwijana, Low Shelf, zwinięte". Naciskamy **Strzałkę w dół 4 razy**, NVDA kończy na „High Pass".
-4. **Przechodzimy Tabem 1 raz przez:** „Frequency (Hz), suwak".
-5. **Tab (11.). Dochodzimy do** „Frequency (Hz), pole edycji, zaznaczone 100.0". Wpisujemy: **mężczyzna 80** (sprawdzone **90**), **kobieta 100**, **Enter**.
+2. Naciskaj **Tab, aż usłyszysz** „Type:, lista rozwijana, Low Shelf, zwinięte" (po drodze mijasz pole komentarza, presety i kilka innych kontrolek wtyczki — pomijamy je). Naciśnij **Strzałkę w dół 4 razy**, NVDA kończy na „High Pass".
+3. Naciskaj **Tab dalej, aż usłyszysz** „Frequency (Hz), pole edycji, zaznaczone 100.0". Wpisz: **mężczyzna 80** (sprawdzone **90**), **kobieta 100**, **Enter**.
 
 **Pasmo 2: obniżenie „zmulenia" głosu.** Wartości 250 Hz, −3 dB, BW 1.00 zostały sprawdzone (odczytane z powrotem).
 
-1. **Przechodzimy Tabem 6 razy przez:** „Gain (dB)" (suwak i pole edycji), „Bandwidth (oct)" (suwak i pole edycji), „Band enabled" i „Log-scale automated frequencies".
-2. **Tab (18.). Dochodzimy do** „Bands, dialog z zakładkami", „1, zakładka, zaznaczony". Naciskamy **Strzałkę w prawo**: NVDA czyta zakładkę 2.
-3. **Shift+Tab 9 razy** (wracamy przez kontrolki wymienione wyżej do „Type:"). NVDA: „Type:, lista rozwijana, Band". Dla pasma 2 typ „Band" jest już domyślnie, nic nie zmieniamy.
-4. **Przechodzimy Tabem 1 raz przez:** „Frequency (Hz), suwak". **Tab (11.). Dochodzimy do** „Frequency (Hz), pole edycji, zaznaczone 300.0". Wpisujemy **mężczyzna 250**, **kobieta 300**, **Enter**.
-5. **Przechodzimy Tabem 1 raz przez:** „Gain (dB), suwak". **Tab (13.). Dochodzimy do** „Gain (dB), pole edycji, zaznaczone 0.0". Wpisujemy **mężczyzna -3**, **kobieta -2**, **Enter**.
-6. **Przechodzimy Tabem 1 raz przez:** „Bandwidth (oct), suwak". **Tab (15.). Dochodzimy do** „Bandwidth (oct), pole edycji, zaznaczone 2.00". Wpisujemy **1.00**, **Enter**.
+1. Od pola „Frequency (Hz)" pasma 1 (gdzie skończyłeś wyżej) naciskaj **Tab, aż usłyszysz** „Bands, dialog z zakładkami", „1, zakładka, zaznaczony" (po drodze mijasz Gain, Bandwidth i kilka checkboxów — pomijamy je). Naciśnij **Strzałkę w prawo**: NVDA przechodzi na zakładkę 2.
+2. Naciskaj **Shift+Tab, aż usłyszysz** „Type:, lista rozwijana, Band" — to pierwsza kontrolka pasma. Dla pasma 2 typ „Band" jest już domyślny, nic nie zmieniamy.
+3. Naciskaj **Tab, aż usłyszysz** „Frequency (Hz), pole edycji, zaznaczone 300.0". Wpisz **mężczyzna 250**, **kobieta 300**, **Enter**.
+4. Naciskaj **Tab dalej, aż usłyszysz** „Gain (dB), pole edycji, zaznaczone 0.0". Wpisz **mężczyzna -3**, **kobieta -2**, **Enter**.
+5. Naciskaj **Tab dalej, aż usłyszysz** „Bandwidth (oct), pole edycji, zaznaczone 2.00". Wpisz **1.00**, **Enter**.
 
 **Pasmo 3: obecność i czytelność (to pasmo podbijamy, żeby słowa były wyraźniejsze).** Sprawdzone: 3500 Hz, +2 dB, BW 1.00.
 
-1. **Przechodzimy Tabem 2 razy przez:** „Band enabled" i „Log-scale automated frequencies". **Tab (18.). Dochodzimy do** „Bands, dialog z zakładkami". Naciskamy **Strzałkę w prawo**: zakładka 3.
-2. **Shift+Tab 9 razy** do „Type:" (NVDA „Type:, lista rozwijana, Band"), potem **Tab 2 razy** do „Frequency (Hz), pole edycji" (po drodze suwak). Wpisujemy **mężczyzna 3500**, **kobieta 4000**, **Enter**.
-3. **Tab 2 razy** do „Gain (dB), pole edycji" (po drodze suwak). Wpisujemy **2** (obie płcie), **Enter**.
-4. **Tab 2 razy** do „Bandwidth (oct), pole edycji" (po drodze suwak). Wpisujemy **1.00**, **Enter**.
+1. Od pola „Bandwidth (oct)" pasma 2 naciskaj **Tab, aż usłyszysz** „Bands, dialog z zakładkami". Naciśnij **Strzałkę w prawo**: zakładka 3.
+2. Naciskaj **Shift+Tab, aż usłyszysz** „Type:, lista rozwijana, Band" (dla pasma 3 typ „Band" też zostaje domyślny). Potem **Tab, aż usłyszysz** „Frequency (Hz), pole edycji". Wpisz **mężczyzna 3500**, **kobieta 4000**, **Enter**.
+3. **Tab, aż usłyszysz** „Gain (dB), pole edycji". Wpisz **2** (obie płcie), **Enter**.
+4. **Tab, aż usłyszysz** „Bandwidth (oct), pole edycji". Wpisz **1.00**, **Enter**.
 
 Wartości dla głosu żeńskiego (100 Hz, 300 Hz −2 dB, 4000 Hz) są **zalecane**; mechanizm wpisywania jest sprawdzony, same liczby nie były weryfikowane słuchem.
 
@@ -204,16 +195,38 @@ Wartości dla głosu żeńskiego (100 Hz, 300 Hz −2 dB, 4000 Hz) są **zalecan
 ReaComp to kompresor: zmniejsza różnicę między cichymi a głośnymi fragmentami mowy, więc podcast brzmi równiej i nie trzeba ciągle kręcić głośnością. Główne pokrętła: **Threshold** (próg, powyżej którego kompresor zaczyna działać), **Attack** (jak szybko zaczyna działać), **Release** (jak szybko puszcza), **Ratio** (jak mocno ściska; 3:1 to umiarkowanie).
 
 1. W oknie FX: z listy **Shift+Tab 2 razy** („Remove", „Add"), **Enter**, wpisujemy **reacomp**, **Strzałka w dół** (NVDA „List1, lista, ReaComp (Cockos), 1 z 1"), **Enter**. NVDA: „VST: ReaComp (Cockos), 3 z 3".
-2. **Przechodzimy Tabem 9 razy przez:** pole komentarza, „Edit FX comment", presety, „Preset and Performance Management", „Param", „2/4 in 2 out", „UI", „FX Active" i „Threshold (dB), suwak" (przy nim NVDA mówi jeszcze „ReaComp, grupa").
-3. **Tab (10.). Dochodzimy do** „Threshold (dB), pole edycji, zaznaczone +0.0". Wpisujemy **-18**, **Enter**.
-4. **Przechodzimy Tabem 3 razy przez:** „Pre-comp (ms)" (suwak i pole edycji; NVDA mówi tu jeszcze „Envelope, grupa") i „Attack (ms), suwak".
-5. **Tab (14.). Dochodzimy do** „Attack (ms), pole edycji, zaznaczone 3.0". Wpisujemy **10**, **Enter**.
-6. **Przechodzimy Tabem 1 raz przez:** „Release (ms), suwak".
-7. **Tab (16.). Dochodzimy do** „Release (ms), pole edycji, zaznaczone 100". Wpisujemy **150**, **Enter**.
-8. **Przechodzimy Tabem 2 razy przez:** „Auto release, pole wyboru" i „Ratio (:1), suwak".
-9. **Tab (19.). Dochodzimy do** „Ratio (:1), pole edycji, zaznaczone 4.00". Wpisujemy **3** (stosunek 3:1), **Enter**.
-10. Te wartości są sprawdzone wpisywaniem i odczytem. Dla obu płci takie same. Przy bardzo dynamicznym głosie (krzyki/szepty) obniż próg do −22.
-11. Kontrola odczytem: Shift+Tab po kolei, NVDA: „Ratio (:1), suwak, 3", „Release (ms) … 150", „Attack (ms) … 10", „Threshold (dB) … -18".
+2. Naciskaj **Tab, aż usłyszysz** „Threshold (dB), pole edycji, zaznaczone +0.0" (przy nim NVDA mówi jeszcze „ReaComp, grupa"; po drodze mijasz pole komentarza, presety i kilka innych kontrolek wtyczki — pomijamy je). Wpisz **-18**, **Enter**.
+3. Naciskaj **Tab dalej, aż usłyszysz** „Attack (ms), pole edycji, zaznaczone 3.0" (po drodze: Pre-comp, przy nim NVDA mówi jeszcze „Envelope, grupa" — pomijamy). Wpisz **10**, **Enter**.
+4. Naciskaj **Tab dalej, aż usłyszysz** „Release (ms), pole edycji, zaznaczone 100". Wpisz **150**, **Enter**.
+5. Naciskaj **Tab dalej, aż usłyszysz** „Ratio (:1), pole edycji, zaznaczone 4.00" (po drodze: Auto release — pomijamy). Wpisz **3** (stosunek 3:1), **Enter**.
+6. Te wartości są sprawdzone wpisywaniem i odczytem. Dla obu płci takie same. Przy bardzo dynamicznym głosie (krzyki/szepty) obniż próg do −22.
+7. Kontrola odczytem: Shift+Tab po kolei, NVDA: „Ratio (:1), suwak, 3", „Release (ms) … 150", „Attack (ms) … 10", „Threshold (dB) … -18".
+
+### 4.6 Łańcuchy efektów (FX chains): kopiowanie, zapisywanie, wczytywanie
+
+Łańcuch efektów (FX chain) to cały zestaw wtyczek ze ścieżki — np. ReaFir + ReaGate + ReaEQ + ReaComp razem z ich ustawieniami — zapisany jako jedna całość. Dzięki temu nie trzeba za każdym razem dodawać i ustawiać czterech wtyczek z osobna: albo kopiujesz gotowy łańcuch na inną ścieżkę w tym samym projekcie, albo zapisujesz go raz na dysk i wczytujesz w dowolnym innym projekcie.
+
+**Szybkie skopiowanie łańcucha na inną ścieżkę (bez zapisywania pliku):**
+
+1. Zaznacz ścieżkę ze skończonym łańcuchem (np. Mowa) i otwórz jej okno FX (**F**). Fokus stoi na liście wtyczek.
+2. **Ctrl+A**: zaznacza wszystkie wtyczki na liście (NVDA: „wszystko zaznaczone" albo podobny komunikat).
+3. **Ctrl+C**: kopiuje zaznaczone wtyczki do schowka (NVDA: „skopiowano" / „copied").
+4. Zaznacz ścieżkę docelową, otwórz jej okno FX (**F** — jeśli ścieżka nie ma jeszcze żadnych wtyczek, zamknij od razu okno „Add FX" klawiszem **Esc**, żeby dostać się do pustego okna FX), fokus na liście wtyczek (pustej).
+5. **Ctrl+V**: wkleja cały skopiowany łańcuch razem z ustawieniami. NVDA potwierdza dodanie wtyczek, tak samo jak przy zwykłym dodawaniu.
+
+**Zapisanie łańcucha na stałe (do użycia w innych projektach):**
+
+1. W oknie FX zaznacz wtyczki do zapisania: **Ctrl+A** (cały łańcuch) albo wybierz pojedyncze pozycje strzałkami z wciśniętym Ctrl/Shift, tak jak w zwykłej liście.
+2. **Ctrl+S**: otwiera okno zapisu łańcucha („Save FX chain as…" albo podobne). Wpisz nazwę (np. `Mowa-podcast`), zatwierdź zapis — REAPER zapamiętuje plik `.RfxChain` w swoim folderze z łańcuchami.
+
+**Wczytanie zapisanego łańcucha:**
+
+- Najprościej: w oknie „Add FX" (ten sam ekran, co przy dodawaniu pojedynczej wtyczki — rozdział 4.1) wpisz w polu wyszukiwania nazwę zapisanego łańcucha. Zwykle pojawia się na liście wyników obok zwykłych wtyczek — wybierz go tak samo (Strzałka w dół, Enter).
+- Jeśli go tam nie znajdziesz: w pustym oknie FX (albo na liście wtyczek) otwórz menu kontekstowe klawiszem **Apps** (albo Shift+F10) i poszukaj pozycji w stylu **„Load FX chain..."** — otworzy się okno wyboru pliku, w którym wskazujesz zapisany `.RfxChain`.
+
+**Usunięcie pojedynczej wtyczki z łańcucha:** zaznacz ją na liście w oknie FX i naciśnij **Delete** (ta sama lista, ten sam klawisz, co przy innych elementach w REAPERZE).
+
+**Tymczasowe wyłączenie wtyczki bez usuwania jej z łańcucha:** w oknie samej wtyczki odznacz checkbox **„FX Active"** (Tab do niego tak jak w krokach powyżej, Shift+Spacja przełącza) — dźwięk przechodzi przez nią bez przetwarzania, a ustawienia zostają zapamiętane na wypadek, gdybyś chciał ją z powrotem włączyć.
 
 ## 5. Etap 5: ścieżka z muzyką, ustawienie mowy względem muzyki i autoduck (sidechain)
 
@@ -226,6 +239,8 @@ Założenie: **routing ustawiasz na ścieżce MUZYKI (receive od mowy)**. Routin
 1. **Ctrl+Home**, **Ctrl+T**, wpisz **Muzyka**, **Enter** (NVDA: „2 " … „Track name"; potem „okno").
 2. **Ctrl+Home** (kursor 0). **Ctrl+I**: okno „Import file into project:", pole „Nazwa pliku". **Ctrl+A**, wpisz pełną ścieżkę (np. `C:\muzyka\utwor.wav`), **Enter**. Muzyka ląduje na zaznaczonej ścieżce od kursora. **Po imporcie kursor stoi na końcu muzyki** (NVDA: „1 min 15.000 sec"), więc wróć **Ctrl+Home**.
 3. Kontrola: Ctrl+Prawo → „1 muzyka.wav 0.000 sec", Ctrl+Shift+Space → „2.1 muzyka.wav".
+
+**Wariant: wklejenie pliku ze schowka (Ctrl+V).** Jeśli masz plik audio skopiowany w Eksploratorze Windows (Ctrl+C na pliku), możesz go wkleić na ścieżkę bez przechodzenia przez okno importu: zaznacz ścieżkę docelową, ustaw kursor w miejscu, gdzie ma się zacząć (**Ctrl+Home** albo **Ctrl+J**), i naciśnij **Ctrl+V** w oknie głównym REAPERA (nie w Eksploratorze). Plik ląduje na ścieżce dokładnie tak samo, jak przy imporcie — to po prostu krótsza droga, gdy plik masz akurat skopiowany. Ta sama sztuczka działa też do szybkiego powielenia itemu w obrębie projektu: zaznacz istniejący item, **Ctrl+C**, ustaw kursor w nowym miejscu (na tej samej albo innej ścieżce), **Ctrl+V**.
 
 ### 5.2 Ustawienie początku mowy względem muzyki
 
@@ -241,9 +256,8 @@ Chcesz np. 10 s muzyki, a potem mowa (albo 30 s: wpisz `0:30`):
 
 1. Zaznacz ścieżkę **Muzyka** (Dół: „2 Muzyka 1 item").
 2. **I** (Twój skrót „Track: View routing and I/O for current/last touched track"). Otwiera się okno „Routing for track 2: Muzyka". NVDA: „strona … dB Pan Width".
-3. **Tab 3 razy** (od otwarcia okna) → **„Track channels:, lista rozwijana, 2"**. **Strzałka w dół jeden raz** → **„4"**. (Muzyka przyjmie teraz 4 kanały: 1-2 muzyka, 3-4 sygnał sterujący z mowy.)
-4. **Przechodzimy Tabem 8 razy przez:** „Track Volume Fader", „Track Pan Fader", „Track Width Fader", „Media playback offset", „Sends" („Add new send…"), „Audio Hardware Outputs", „MIDI Hardware Output" i listę „Send to original channels".
-5. **Tab (9. od „Track channels"). Dochodzimy do** „- Receives -" („Add new receive..."). To nasz cel. (Jeśli liczysz od otwarcia okna, to 12. Tab.)
+3. Po otwarciu okna naciskaj **Tab, aż usłyszysz** **„Track channels:, lista rozwijana, 2"**. Naciśnij **Strzałkę w dół jeden raz** → **„4"**. (Muzyka przyjmie teraz 4 kanały: 1-2 muzyka, 3-4 sygnał sterujący z mowy.)
+4. Naciskaj **Tab dalej, aż usłyszysz** „- Receives -" („Add new receive..."), czyli nasz cel (po drodze mijasz suwaki głośności/panoramy/szerokości ścieżki, Sends i kilka innych kontrolek — pomijamy je).
 6. Na liście „Receives": **Strzałka w dół 1×** → „Add receive from new track", **Strzałka w dół 2×** → **„1: Mowa"**. **Wybór od razu dodaje receive** (nie trzeba nic klikać ani zatwierdzać).
 7. **Tab** → NVDA: **„Receive from track 1 "Mowa": Delete, przycisk"**. Dalej Taby: „Send Volume Value", „Send Pan Value" (poziom i panorama wysyłki).
 8. **Kanały wysyłki ustawiasz w menu kontekstowym na przycisku „Delete":** fokus na przycisku „Delete" (Tab z „Receives"), klawisz **Menu / Apps** (lub Shift+F10). NVDA: „Kontekst, menu". Pozycje (Strzałka w dół): „MIDI volume/pan", „Envelopes and automation", „Mute", „Phase/polarity", „Mono", **„Destination audio channel 1/2"**, „Source MIDI channel All", „Destination MIDI channel All", „Source audio channel 1/2", „Send type Post-Fader (Post-Pan)".
@@ -253,13 +267,11 @@ Chcesz np. 10 s muzyki, a potem mowa (albo 30 s: wpisz `0:30`):
 ### 5.4 ReaComp na ścieżce Muzyka (autoduck)
 
 1. Ścieżka Muzyka zaznaczona, **F**, wpisz **reacomp**, Strzałka w dół, **Enter**.
-2. **Przechodzimy Tabem 9 razy przez:** pole komentarza, „Edit FX comment", presety, „Preset and Performance Management", „Param", „2/4 in 2 out", „UI", „FX Active" i „Threshold (dB), suwak".
-3. **Tab (10.). Dochodzimy do** „Threshold (dB), pole edycji, zaznaczone +0.0". Wpisujemy **-35**, **Enter**. (Próg niżej niż na mowie, bo to mowa ma uruchamiać przyciszanie.)
-4. **Przechodzimy Tabem 3 razy przez:** „Pre-comp (ms)" (suwak i pole edycji) i „Attack (ms), suwak". **Tab (14.). Dochodzimy do** „Attack (ms), pole edycji". Wpisujemy **20** (ms, jak szybko muzyka się przycisza), **Enter**.
-5. **Przechodzimy Tabem 1 raz przez:** „Release (ms), suwak". **Tab (16.). Dochodzimy do** „Release (ms), pole edycji". Wpisujemy **500** (ms, jak szybko muzyka wraca do głośności po mowie), **Enter**.
-6. **Przechodzimy Tabem 2 razy przez:** „Auto release, pole wyboru" i „Ratio (:1), suwak". **Tab (19.). Dochodzimy do** „Ratio (:1), pole edycji". Wpisujemy **6** (jak mocno przycisza), **Enter**.
-7. **Przechodzimy Tabem 2 razy przez:** „Knee (dB)" (suwak i pole edycji).
-8. **Tab (22.). Dochodzimy do** **„Detector input:, lista rozwijana, Main Inputs"**. („Detector input" to sygnał, według którego kompresor decyduje, kiedy przyciszać.) Naciskamy **Strzałkę w dół jeden raz** → **„Auxiliary Inputs"** (wejścia 3-4, czyli mowa z receive). Kolejne pozycje to „Main Input Channel L/R" i inne; **nie** wybieraj ich.
+2. Naciskaj **Tab, aż usłyszysz** „Threshold (dB), pole edycji, zaznaczone +0.0" (po drodze mijasz pole komentarza, presety i kilka innych kontrolek wtyczki — pomijamy je). Wpisz **-35**, **Enter**. (Próg niżej niż na mowie, bo to mowa ma uruchamiać przyciszanie.)
+3. Naciskaj **Tab dalej, aż usłyszysz** „Attack (ms), pole edycji" (po drodze: Pre-comp — pomijamy). Wpisz **20** (ms, jak szybko muzyka się przycisza), **Enter**.
+4. Naciskaj **Tab dalej, aż usłyszysz** „Release (ms), pole edycji". Wpisz **500** (ms, jak szybko muzyka wraca do głośności po mowie), **Enter**.
+5. Naciskaj **Tab dalej, aż usłyszysz** „Ratio (:1), pole edycji" (po drodze: Auto release — pomijamy). Wpisz **6** (jak mocno przycisza), **Enter**.
+6. Naciskaj **Tab dalej, aż usłyszysz** **„Detector input:, lista rozwijana, Main Inputs"** (po drodze: Knee — pomijamy). („Detector input" to sygnał, według którego kompresor decyduje, kiedy przyciszać.) Naciśnij **Strzałkę w dół jeden raz** → **„Auxiliary Inputs"** (wejścia 3-4, czyli mowa z receive). Kolejne pozycje to „Main Input Channel L/R" i inne; **nie** wybieraj ich.
 9. Efekt: gdy mowa gra, muzyka jest przyciszana, po mowie wraca w pół sekundy. **Zmierzyłem to na wyrenderowanym pliku:** muzyka sama miała ok. −17,7 dB, w trakcie mowy poziom całości spadał do ok. −19…−23 dB, a po końcu mowy muzyka wracała do −17,9 dB (okna po 2 s).
 10. Możesz tu dostroić: głębsze przyciszanie → niższy próg (np. −40) lub wyższy ratio (np. 8); wolniejszy powrót → release 800.
 
@@ -300,13 +312,11 @@ Eksport (render) to zapisanie całego podcastu, czyli zmiksowania wszystkich śc
 
 1. **Ctrl+Home** (pewność, że nic nie jest zaznaczone jako zakres czasu). Możesz sprawdzić Ctrl+Shift+Space („no time selection"). Render domyślnie ma zakres „Entire project".
 2. **Ctrl+Alt+R**: okno „Render to File". Fokus w polu **„Render output file name, pole edycji, zaznaczone $project"**. Wpisz nazwę pliku bez rozszerzenia (np. **odcinek01**), zastępuje zaznaczone `$project`. Katalog domyślny: `C:\Users\<użytkownik>\OneDrive\Documents\REAPER Media` (NVDA czyta pełną ścieżkę w polu „Final render output file name"). **Uwaga:** przy pierwszym otwarciu okna w projekcie fokus jest w polu nazwy; przy kolejnych okno pamięta ostatnio używaną kontrolkę (np. „Render 1 file" albo „Render source"). Jeśli NVDA nie czyta pola „Render output file name", dojdź do niego Tabem lub Shift+Tabem, zanim zaczniesz pisać.
-3. **Przechodzimy Tabem 20 razy przez:** „Extended render output file name", „Wildcards", „Final render output file name", „1 file", „Sample rate" (44100), „Channels" (Stereo), szybkość renderu, kilka checkboxów, „Postprocess", „2nd pass render", „Delay render start", „Parallel render help", „Preserve metadata", „Dither…", „Metadata enabled", „Metadata…" i zakładkę „Primary output format".
-4. **Tab (21. od pola nazwy). Dochodzimy do** „Format:, lista rozwijana, WAV". Można szybciej: **Tab aż NVDA powie „Format:"**.
-5. Na liście „Format:" **Strzałka w dół 4 razy**: AIFF, CAF, FLAC, **„MP3 (encoder by LAME project)"**.
-6. **Tab** → „Mode: Constant bitrate (CBR)" (stała liczba kilobitów na sekundę), **Tab** → bitrate **128 kbps** (strzałki zmieniają: dla mowy 128 kbps wystarcza, dla muzyki 192 kbps; wyższy bitrate to lepsza jakość i większy plik). **Tab** → jakość „q=2 (default)". Dalej checkboxy (joint stereo, ReplayGain, „Silently increment filenames…" itd.).
-7. **Przechodzimy Tabem 12 razy przez:** „Do not allow joint stereo", „Write ReplayGain tag", „Silently increment filenames to avoid overwriting", „Do not render files that are likely silent", „Save project copy to …", „Save … render_stats.html", „Auto-return to this dialog when finished", „Auto-close all render windows when finished", „Add rendered items to new tracks in project", „Queue...", „Save settings" i „Dry run (no output)".
-8. **Tab (16. od listy „Format:", czyli 13. po jakości). Dochodzimy do** **„Render 1 file, przycisk"**. (Kolejne Taby za „Cancel": „Render source: Master mix", „Entire project", czyli źródło i zakres.)
-9. **Enter.** NVDA: **„Rendering to file…, dialog, MP3 (lame_enc) 44100Hz 2ch 128kbps CBR q=2"**, a po chwili **„Finished in 0:02 (61x realtime)"**.
+3. Naciskaj **Tab, aż usłyszysz** „Format:, lista rozwijana, WAV" (po drodze mijasz kilkanaście kontrolek: nazwę pliku z wildcardami, sample rate, liczbę kanałów, kilka checkboxów — niczego tam nie zmieniamy).
+4. Na liście „Format:" naciśnij **Strzałkę w dół 4 razy**: AIFF, CAF, FLAC, **„MP3 (encoder by LAME project)"**.
+5. **Tab** → „Mode: Constant bitrate (CBR)" (zostaw — stała liczba kilobitów na sekundę), **Tab** → bitrate: wpisz **128 kbps** (dla mowy wystarcza; dla muzyki stosuje się zwykle 192 kbps, wyższy bitrate to lepsza jakość i większy plik), **Tab** → jakość „q=2 (default)" (zostaw).
+6. Naciskaj **Tab dalej, aż usłyszysz** **„Render 1 file, przycisk"** (po drodze mijasz kilkanaście checkboxów typu joint stereo, ReplayGain, „Silently increment filenames…" itd. — niczego tam nie zmieniamy).
+7. **Enter.** NVDA: **„Rendering to file…, dialog, MP3 (lame_enc) 44100Hz 2ch 128kbps CBR q=2"**, a po chwili **„Finished in 0:02 (61x realtime)"**.
 10. Jeśli plik o tej nazwie już istnieje, pojawia się **„Render Warning: File already exists"**. Przyciski (Shift+Tab od „Cancel"): „Overwrite files" (fokus domyślny), „Increment filenames". **Enter na „Overwrite files" nadpisuje**, „Increment filenames" dopisuje numer (np. `podcast_test-001.mp3`). Wybór sprawdzony: wybrałem „Increment filenames".
 11. Zamknij okno renderu **Esc**.
 12. **Normalizacja do -16 LUFS i limit -1 dB w samym renderze (sprawdzone).** Brickwall limit to ogranicznik, który nie pozwala szczytom dźwięku przekroczyć zadanego poziomu (żeby nie przesterowało). Normalizacja ustawia głośność całego odcinka na standard podcastowy −16 LUFS.
@@ -318,7 +328,19 @@ Eksport (render) to zapisanie całego podcastu, czyli zmiksowania wszystkich śc
     6. Renderuj normalnie. **Wynik pomiaru wyrenderowanego pliku: zintegrowana głośność −16,0 LUFS, szczyt true peak −2,3 dBFS** (czyli poniżej limitu −1 dB).
     7. Normalizacja itemów z rozdziału 4.0 pozostaje potrzebna do wyrównania poziomu mowy przed miksem; ta z renderu ustawia poziom całego odcinka.
 
-## 9. Ściąga: cały podcast w skrócie
+## 9. Markery: oznaczanie miejsc w nagraniu
+
+Marker to „pinezka" wstawiona w konkretnym miejscu na osi czasu, z własną nazwą — nie wpływa na dźwięk, służy tylko do szybkiego poruszania się po projekcie i zapamiętywania miejsc, do których chcesz wrócić: np. koniec intra, miejsce, gdzie ma wejść muzyka, fragment do ponownego przesłuchania, albo granice rozdziałów w dłuższym odcinku.
+
+1. **Dodanie markera:** ustaw kursor w miejscu, które chcesz oznaczyć (**Ctrl+J**, czas, Enter — albo zwykłym poruszaniem się po osi, rozdział 3.5), i naciśnij **Shift+M**. Otwiera się okno z polem nazwy. Wpisz nazwę (np. **koniec intra**) i zatwierdź **Enter** (marker zostaje dodany w miejscu kursora, z tą nazwą). **Escape** zamiast Enter anuluje, marker nie powstaje.
+2. **Nawigacja do konkretnego markera:** klawisze **1–0** w górnym rzędzie klawiatury (nie na klawiaturze numerycznej) przenoszą kursor od razu do markera o tym numerze (1 do 10).
+3. **Nawigacja do poprzedniego/następnego markera** (działa też powyżej numeru 10): klawisz **średnik ( ; )** i **apostrof ( ' )** — jeden idzie do poprzedniego markera, drugi do następnego (sprawdź u siebie, który jest który, bo zależy to od układu klawiatury).
+4. **Edycja nazwy albo pozycji markera:** przejdź do niego (punkt 2 lub 3) i naciśnij ponownie **Shift+M** — otwiera się to samo okno co przy dodawaniu, z aktualną nazwą; popraw tekst, Enter.
+5. **Usunięcie markera:** przejdź do niego klawiszem numerycznym (1–0) albo średnikiem/apostrofem, tak żeby kursor dokładnie na nim stanął, i naciśnij **Delete**. (Delete w REAPERZE działa zależnie od kontekstu: usuwa item, ścieżkę, zaznaczenie czasu albo marker — tu, stojąc dokładnie na markerze bez zaznaczonego itemu, usunie marker.)
+
+Markery nie mają wpływu na eksportowany plik — to wyłącznie pomoc nawigacyjna w samym REAPERZE, więc możesz ich używać swobodnie, bez obawy, że coś zepsują w gotowym nagraniu.
+
+## 10. Ściąga: cały podcast w skrócie
 
 1. Ctrl+Home, Ctrl+T, „Mowa", Enter. F7, F8 F8. R. **Najpierw 3 do 5 s ciszy**, potem mowa. Spacja, Enter.
 2. Ctrl+Prawo, Tab (pierwsze słowo), S: cisza jako osobny item. Cięcie dalej: Tab, S (gdy S mówi „0 items added": A). Ripple: Alt+Shift+P.
@@ -326,12 +348,14 @@ Eksport (render) to zapisanie całego podcastu, czyli zmiksowania wszystkich śc
 4. Odszumianie: stań na itemie ciszy, pętla ciszy: `[`, Ctrl+Shift+., `]`, Ctrl+R. F → reafir → Strzałka w dół → Enter. Mode: Subtract (4× w dół), Tab 22, Shift+Spacja, Spacja (5 do 10 s), Spacja, Shift+Spacja, Esc, Ctrl+R (pętla wyłączona).
 5. ReaGate (Tab 10: −50, Tab 16: 100, Tab 18: 250). ReaEQ (HP 80/100 Hz; pasmo 2 250 Hz −3 dB / 300 Hz −2 dB; pasmo 3 3500/4000 Hz +2 dB). ReaComp (−18, 10, 150, 3).
 6. Nowa ścieżka „Muzyka", Ctrl+I. Mowa na 10 s: Ctrl+J `10`, Ctrl+Alt+Shift+,.
-7. Na Muzyce: I, Track channels 4 (Tab 3, Dół), Receives (Tab 12), Dół Dół („1: Mowa"), Tab (Delete), Apps → Destination audio channel → 3/4. F → reacomp → Tab 22 → Dół („Auxiliary Inputs") → −35, 20, 500, 6.
+7. Na Muzyce: I, Track channels 4 (Tab aż „Track channels", Dół), Receives (Tab dalej aż „Receives"), Dół Dół („1: Mowa"), Tab (Delete), Apps → Destination audio channel → 3/4. F → reacomp → Tab aż „Detector input" → Dół („Auxiliary Inputs") → −35, 20, 500, 6.
 8. Fade: Ctrl+J, Ctrl+Alt+I; Ctrl+J, Ctrl+Alt+O.
 9. Długi podcast: F4 „loop source" (enabled), kursor na koniec mowy, Shift+Win+. na itemie muzyki.
 10. Ctrl+Alt+R, nazwa, Format → MP3, Render 1 file, Enter.
+11. FX chain na inną ścieżkę: w oknie FX Ctrl+A, Ctrl+C, na nowej ścieżce F → Esc (puste okno FX) → Ctrl+V. Zapis na stałe: Ctrl+S w oknie FX.
+12. Marker: Shift+M (dodaj/edytuj nazwę, Enter), 1–0 (skok do markera 1–10), średnik/apostrof (poprzedni/następny), Delete (usuń, stojąc na markerze).
 
-## 10. Rozwiązywanie problemów
+## 11. Rozwiązywanie problemów
 
 - **NVDA milczy po skrótach:** sprawdź, czy nie otworzył się niewidoczny dialog (np. „Render Warning", okno aktualizacji). Zamknij go Esc.
 - **Item „zniknął":** Ctrl+Z i sprawdź Ctrl+Shift+Space. Najczęstsza przyczyna: Ctrl+Prawo względem **zaznaczonego** itemu, nie kursora.
