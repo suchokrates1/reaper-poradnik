@@ -1,8 +1,8 @@
 import re, base64, os
 import zoom_meta
 
-FIGS_DIR = "/home/claude/figs"
-ZOOMCTX_DIR = "/home/claude/zoomctx"
+FIGS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figs")
+ZOOMCTX_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zoomctx")
 
 CSS_SNIPPET = """
 .zoomfig { margin:1.1rem 0 1.6rem; }

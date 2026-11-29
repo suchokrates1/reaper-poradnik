@@ -4,7 +4,7 @@ import zoom_assets
 
 SRC = "/mnt/user-data/outputs/reaper-podcast-slabowidzacy.md"
 OUT = "/mnt/user-data/outputs/poradnik-reaper-slabowidzacy.html"
-FIGS_DIR = "/home/claude"  # markdown references figs/NAME.jpg relative to this
+FIGS_DIR = os.path.dirname(os.path.abspath(__file__))  # markdown references figs/NAME.jpg relative to this
 
 TITLE = "Montaż podcastu w REAPERZE — poradnik dla słabowidzących"
 SUB = "Poradnik ze zrzutami ekranu, krok po kroku"

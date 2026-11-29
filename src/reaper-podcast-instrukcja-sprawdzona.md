@@ -1,6 +1,6 @@
 # REAPER + OSARA + NVDA: montaż podcastu krok po kroku z klawiatury
 
-Instrukcja jest sprawdzona w praktyce: REAPER 7.82, OSARA, NVDA (polski), Windows, keymapa używana na warsztatach. Każdą sekwencję przeszedłem w otwartym REAPERZE, spisałem, co mówi NVDA, a efekty dźwiękowe (odszumianie, normalizacja, przyciszanie muzyki, fade, głośność końcowa) zmierzyłem na wyrenderowanych plikach.
+Instrukcja jest sprawdzona w praktyce: REAPER 7.82/7.84, OSARA, NVDA (polski), Windows, keymapa używana na warsztatach. Każdą sekwencję przeszedłem w otwartym REAPERZE, spisałem, co mówi NVDA, a efekty dźwiękowe (odszumianie, normalizacja, przyciszanie muzyki, fade, głośność końcowa) zmierzyłem na wyrenderowanych plikach. Rozdział 11 (montaż wideo) doszedł później i jest sprawdzony osobno, na REAPERZE 7.84 z doinstalowanym FFmpeg — zob. 11.0.
 
 ## 0. Zasady, które obowiązują w całej instrukcji
 
@@ -355,7 +355,89 @@ Markery nie mają wpływu na eksportowany plik — to wyłącznie pomoc nawigacy
 11. FX chain na inną ścieżkę: w oknie FX Ctrl+A, Ctrl+C, na nowej ścieżce F, dodaj dowolną wtyczkę i od razu Delete (puste okno FX), Ctrl+V. Zapis na stałe: Ctrl+S w oknie FX. Wczytanie: Apps → FX chains → Load FX chain.
 12. Marker: M (dodaj natychmiast), Shift+M stojąc na markerze (edytuj nazwę, Enter), 1–0 (skok do markera 1–10), Delete stojąc na markerze (usuń).
 
-## 11. Rozwiązywanie problemów
+## 11. Montaż wideo: plansze, logo, napisy i eksport do MP4
+
+Ten rozdział dochodzi, gdy do podcastu (nagranego i obrobionego według rozdziałów 1–8) chcesz dołożyć warstwę wideo: planszę tytułową z tekstem, logo w rogu obrazu i finalny eksport do pliku MP4 zamiast samego MP3. REAPER traktuje wideo jak kolejny rodzaj itemu na ścieżce — te same zasady z rozdziału 0 (Tab po kolei, wartości liczbowe przez pole edycji + Enter, Ctrl+Shift+Space do sprawdzenia zaznaczenia) obowiązują identycznie. Dochodzi jedna nowa wtyczka wbudowana w REAPERA: **Video Processor** — to ona rysuje napisy, nakłada obrazki i robi większość efektów wizualnych, sterowana krótkim skryptem (EEL2) i/lub gotowymi presetami.
+
+**Całość sprawdzona na żywo z włączoną NVDA** (REAPER 7.84, OSARA), łącznie z dokładnym brzmieniem komunikatów. W kilku miejscach draft roboczy (z wcześniejszych testów bez czytnika ekranu) okazał się nieścisły — poprawki są oznaczone wprost.
+
+### 11.0 Instalacja: FFmpeg (wymagany do importu i eksportu wideo)
+
+Sam REAPER potrafi wyświetlać i ciąć wideo bez dodatków, ale **do importu większości formatów wideo (MP4 itp.) i do eksportu do MP4 potrzebuje bibliotek FFmpeg/libav** — to osobne pliki DLL, nie wystarczy mieć zainstalowany sam program `ffmpeg.exe` z linii poleceń. **Potwierdzone w praktyce: bez tych DLL-i w liście formatów renderu w ogóle nie ma pozycji „FFmpeg/libav encoder", a import pliku wideo może się nie udać.**
+
+1. Zainstaluj pakiet **„FFmpeg (Shared)"** — w PowerShell: `winget install Gyan.FFmpeg.Shared`. **Uwaga:** zwykły pakiet „FFmpeg" (bez dopisku „Shared", tzw. `full_build` statyczny) **nie zawiera** osobnych plików DLL i REAPER go nie wykorzysta — szukaj dokładnie wariantu „Shared".
+2. Po instalacji odszukaj folder z plikami `bin` tego pakietu (zwykle w `...\WinGet\Packages\Gyan.FFmpeg.Shared_...\ffmpeg-...-full_build-shared\bin\`) i skopiuj z niego siedem plików: `avcodec-*.dll`, `avdevice-*.dll`, `avfilter-*.dll`, `avformat-*.dll`, `avutil-*.dll`, `swresample-*.dll`, `swscale-*.dll`.
+3. Wklej je do folderu `%APPDATA%\REAPER\UserPlugins` (czyli `C:\Users\<Twoja nazwa>\AppData\Roaming\REAPER\UserPlugins`). **To jest folder zapisywalny bez uprawnień administratora** — kopiowanie tych samych plików do `C:\Program Files\REAPER (x64)\` kończy się błędem „Access denied", jeśli REAPER nie działa na uprawnieniach administratora. `UserPlugins` jest jednym z miejsc, w których REAPER szuka tych bibliotek, więc wystarczy.
+4. **Sprawdzenie, że REAPER widzi biblioteki:** Action List (**F4**), wpisz **video processor show decoder**, **Strzałka w dół**, **Enter** — otwiera się okno z informacją o dostępnych dekoderach/enkoderach. Jeśli FFmpeg jest widoczny, okno wylicza długą listę kodeków (H.264, AAC itd.); jeśli nie, lista jest krótka/pusta albo pojawia się komunikat o braku bibliotek. **Potwierdzone w praktyce: po skopiowaniu DLL-i do UserPlugins okno od razu pokazało pełną listę kodeków, bez restartu REAPERA.**
+5. Druga, pewniejsza kontrola: otwórz okno renderu (**Ctrl+Alt+R**, patrz 11.7) i sprawdź, czy na liście „Format:" jest pozycja **„FFmpeg/libav encoder (video, compressed audio)"**. Jeśli jej nie ma, biblioteki nie zostały znalezione — sprawdź, czy pliki DLL faktycznie trafiły do `UserPlugins` (nie do podfolderu) i czy są to te z wariantu „Shared".
+
+### 11.1 Ustawienie rozdzielczości wideo projektu
+
+1. **Alt+Enter** (właściwości projektu), w oknie „Project Settings" przejdź do zakładki wideo. **Uwaga, pułapka:** to okno ma zakładki w pasku, po którym poruszasz się **Strzałką w lewo/prawo**, a **nie** Ctrl+Tab czy Ctrl+PageDown — te dwa ostatnie tu nie działają. **I druga pułapka: jeśli fokus stoi na samym pasku zakładek i naciśniesz Enter, zamyka to całe okno (uruchamia domyślny przycisk OK), zamiast zrobić cokolwiek z zakładką.** Po przełączeniu zakładki klawiszem strzałki **nie naciskaj Enter** — przejdź dalej Tabem.
+2. Po przejściu na zakładkę „Video" naciśnij **Tab** — pierwsze Taby trafiają na przyciski okna (OK, Cancel, Save as default), **dopiero kolejne** prowadzą do pól samej zakładki: „Frame rate", **„Preferred video size" — pole szerokości, potem pole wysokości**, „Video item visibility". Szukaj po komunikacie NVDA, nie licz Tabów na pamięć — kolejność jest potwierdzona, ale różni się od intuicyjnej (przyciski okna są **przed** polami zakładki).
+3. W polu szerokości wpisz np. **1920**, Tab, w polu wysokości **1080**, Enter. (To są wymiary klatki wideo całego projektu — nie każdego pojedynczego klipu).
+
+### 11.2 Import klipu wideo
+
+1. Zaznacz ścieżkę docelową (Góra/Dół), ustaw kursor w miejscu importu (Ctrl+Home albo Ctrl+J).
+2. **Ctrl+I** otwiera standardowe okno importu (ten sam typ okna „Eksplorator", co przy imporcie audio w rozdziale 5.1) — w polu nazwy pliku można wpisać **pełną ścieżkę** bezpośrednio, NVDA czyta ją znak po znaku. **Potwierdzone w praktyce.**
+3. **Poprawka do wcześniejszego draftu: sam klawisz Insert (bez Ctrl) nie otworzył żadnego okna importu i NVDA nic nie powiedziała — nie polegaj na nim.** Jedyny sprawdzony, działający skrót to **Ctrl+I**.
+4. Plik wideo ląduje jako item na ścieżce, dokładnie tak samo jak plik audio — widoczny jest też pasek dźwięku z filmu (jeśli plik ma ścieżkę audio).
+
+### 11.3 Cięcie i przycinanie klipów wideo
+
+Cięcie działa identycznie jak przy audio (rozdział 3): zaznacz item, **Tab/Shift+Tab** do kolejnych „zdarzeń" w materiale (przy wideo to zwykle rzadsze skoki niż przy mowie — orientuj się raczej czasem niż liczbą Tabów), **S** tnie w miejscu kursora. Jedna różnica potwierdzona w praktyce:
+
+- **Poprawka do wcześniejszego draftu: skrót Ctrl+Shift+Spacja na pojedynczym itemie wideo nie zgłosił numeru/nazwy itemu — NVDA powiedziała „no time selection", czyli coś zupełnie innego.** Do przechodzenia między kolejnymi itemami wideo i potwierdzania, który jest aktywny, używaj **Ctrl+Prawo / Ctrl+Lewo** (NVDA czyta numer, nazwę i czas startu itemu, np. „2 klipA.mp4") — to działa tak samo pewnie, jak przy audio.
+- **Wydłużenie/skrócenie itemu do konkretnej długości** (np. planszy z domyślnych 10 s na 5 s, albo odwrotnie): zaznacz item, **F2** (Item Properties), **Tab, aż usłyszysz** „Length, pole edycji", wpisz nową długość w sekundach (np. `5` albo `10`), **Enter**. Jeśli chcesz, żeby wydłużony item **powtarzał swoją zawartość** zamiast pokazywać zamrożoną ostatnią klatkę, zaznacz wcześniej w tym samym oknie pole wyboru **„Loop source"**.
+
+### 11.4 Karta tytułowa (plansza) z tekstem — Video Processor
+
+To najbardziej rozbudowana część montażu wideo: pusty, kolorowy „slajd" z napisem, np. tytułem odcinka.
+
+1. **Utworzenie pustego itemu wideo:** zaznacz ścieżkę przeznaczoną na plansze, ustaw kursor w miejscu startu, Action List (**F4**), wpisz **insert dedicated video processor item**, **Strzałka w dół**, **Enter**. Powstaje nowy item (domyślnie 10 sekund) z od razu dodaną wtyczką Video Processor. **Potwierdzone w praktyce.**
+2. **Dodanie gotowego presetu napisu:** otwórz okno FX tego itemu (zaznacz item, **Ctrl+F** — „Item: Show FX chain for item take" — albo przez listę akcji tą samą frazą). W oknie FX dojdź do **listy rozwijanej presetów** (domyślnie pokazuje „(Customized processor)" albo nazwę ostatnio używanego presetu).
+3. **Ważna poprawka do wcześniejszego draftu: Strzałka w dół na tej liście potrafi się „zaciąć"** — pierwsze naciśnięcie działa (przechodzi na „---- Built-in Presets ----"), ale kolejne naciśnięcia Strzałki w dół (i Page Down) mogą przestać reagować, bez żadnego komunikatu NVDA. **Alt+Dół też nie pomaga — w moim teście ten skrót „wyciekł" do głównego okna REAPERA i o mało nie zmienił głośności innej ścieżki (NVDA: „Track -0.05"), więc go unikaj.**
+4. **Sprawdzona, niezawodna metoda wyboru presetu: pisanie pierwszych liter nazwy.** Gdy fokus stoi na liście presetów (otwartej albo zamkniętej), naciśnięcie litery przeskakuje od razu do pierwszego presetu zaczynającego się na tę literę, a kolejne naciśnięcia tej samej litery przechodzą do następnych pasujących pozycji — każdy wybór NVDA czyta natychmiast. Dla presetu „Overlay: Text/Timecode": naciśnij **O** dwa razy (pierwszy raz trafisz na „Overlay: Image overlay", drugi raz na „Overlay: Text/Timecode"). **Potwierdzone w praktyce** — to szybsza i pewniejsza metoda niż strzałki, polecana zamiast nich przy wyborze dowolnego presetu Video Processora.
+5. **Jedna dodatkowa pułapka przy świeżo dodanej wtyczce:** zaraz po dodaniu Video Processora (stan „Customized processor", zanim wybierzesz jakikolwiek preset) lista presetów potrafi **nie pojawiać się w ogóle w kolejności Tab/Shift+Tab** — Tab z listy wtyczek skacze od razu do pola edycji kodu, z pominięciem listy presetów. W takiej sytuacji listy nie da się na starcie znaleźć samym Tabem. **Obejście:** poproś o jedno kliknięcie myszą gdziekolwiek w polu listy presetów (sighted assistance na ten jeden klik) — od tej chwili lista wchodzi do kolejności Tab/Shift+Tab normalnie i dalej działa w pełni z klawiatury (łącznie z metodą „pisanie litery" z punktu 4).
+6. **Treść napisu** jest ustawiana w linijce `#text="";` na górze skryptu w polu edycji kodu. Dojdź do niego: z listy presetów **Tab, aż usłyszysz** „Video processor editable code area, pole edycji, wielowierszowe". **Ctrl+Home** (początek kodu), **Strzałka w dół** raz (linia z `#text=""`), **Home**. Zaznacz linię **Shift+End**, wpisz nową treść np. `#text="Tytuł odcinka 12";` i zatwierdź zmianę **Ctrl+Enter** (w polu kodu Video Processora zwykły Enter dodaje nowy wiersz, kod kompiluje się po Ctrl+Enter albo po zejściu z pola). Jeśli wpisywanie znaków specjalnych (`"`, `#`, `;`) na Twoim układzie klawiatury sprawia kłopot, możesz skopiować gotową linijkę ze schowka (**Ctrl+V** w tym samym miejscu) — pole obsługuje normalne wklejanie, łącznie z polskimi znakami.
+7. **Parametry presetu** (wysokość tekstu, pozycja X/Y, przezroczystość tła itd.) pojawiają się jako suwaki na liście po lewej stronie okna FX, zaraz po wybraniu presetu — każdy z podpisem („text height", „y position", „x position", „bg pad", „text bright", „text alpha", „bg bright", „bg alpha", „fit bg to text", „ignore input"). Dochodzisz do nich Tabem z listy wtyczek, każdy to zwykły suwak/pole edycji — wpisujesz wartość i Enter, tak samo jak przy wtyczkach dźwiękowych z rozdziału 4.
+8. **Nazwa itemu/take'a** (żeby odróżnić kolejne plansze na liście itemów) — **F2** na zaznaczonym itemie, pole nazwy, wpisz tekst (działa też wklejanie przez Ctrl+V dla polskich znaków), Enter.
+
+### 11.5 Logo / obrazek na wideo
+
+1. Zaimportuj obrazek (PNG, JPG) na osobną ścieżkę dokładnie jak w 11.2 (**Ctrl+I**, pełna ścieżka pliku, Enter). Powstaje item ze stałym czasem trwania (domyślnie kilka sekund).
+2. Dodaj Video Processor na ten item: zaznacz item, **Ctrl+F** (albo F4 → „item fx chain" → Enter) otwiera „Show FX chain for item take". Jeśli item nie ma jeszcze żadnej wtyczki, od razu pojawia się okno „Add FX to Item" z polem filtra — wpisz **video processor**, **Strzałka w dół**, **Enter**.
+3. Wybierz preset **„Overlay: Image overlay"** metodą z 11.4 (litera **O**, raz — to pierwszy wynik na literę O). Preset dokłada parametry: **opacity** (przezroczystość), **zoom**, **X offset**, **Y offset**, **filter**, **alpha channel** — każdy jako suwak/pole edycji osiągalne Tabem. **Potwierdzone w praktyce.**
+4. Aby logo było widoczne przez cały czas trwania filmu, wydłuż item tak jak w 11.3 (**F2** → pole „Length" → wpisz docelową długość w sekundach → Enter); dla obrazka nie trzeba włączać „Loop source" (statyczny obraz nie ma czego powtarzać).
+
+### 11.6 Fade in / fade out i przejścia (crossfade) na wideo
+
+Mechanizm fade'ów jest ten sam, co przy audio w rozdziale 6 (Ctrl+Alt+I / Ctrl+Alt+O powinny działać identycznie, bo to ta sama własność itemu). W tej sesji dodatkowo sprawdziłem wprost przez listę akcji — przydatne, gdy wolisz wyszukać konkretną akcję zamiast pamiętać skrót:
+
+- **Fade in do domyślnej długości:** Action List (**F4**), wpisz dokładnie **set fade in length**, **Strzałka w dół**, **Enter**. **Potwierdzone w praktyce** — zwróć uwagę, że krótsze zapytanie samo „fade in" zwraca dziesiątki luźno dopasowanych, niezwiązanych wyników (dopasowanie wyszukiwarki REAPERA jest „rozmyte" i dopasowuje nawet fragmenty słów w zupełnie innych opisach) — warto wpisywać dłuższą, dokładniejszą frazę.
+- **Fade out do domyślnej długości:** tak samo, fraza **set fade out length**.
+- **Crossfade (płynne przejście) między dwoma sąsiednimi klipami wideo wymaga rozszerzenia SWS/S&M** (jeśli nie jest zainstalowane, poniższej akcji nie będzie na liście — SWS to osobny, bardzo popularny dodatek do REAPERA, instalowany niezależnie z sws-extension.org). Z zainstalowanym SWS: zaznacz oba sąsiadujące, zachodzące na siebie itemy, Action List, wpisz **crossfade adjacent items**, **Enter** na wyniku **„SWS: Crossfade adjacent selected items (move edges of adjacent items)"**. **Potwierdzone w praktyce (obecność akcji na liście); samego efektu nie renderowałem).**
+
+### 11.7 Eksport do MP4
+
+1. **Ctrl+Alt+R** otwiera to samo okno „Render to File", co przy eksporcie audio (rozdział 8).
+2. Dojdź Tabem do „Format:" (NVDA: „Format:, lista rozwijana, WAV") i **Strzałką w dół** przejdź do **„FFmpeg/libav encoder (video, compressed audio)"** — na liście jest bliżej końca, za WAV/AIFF/CAF/FLAC/MP3/OGG Opus/OGG Vorbis/WavPack/Raw PCM/Audio CD Image/DDP. **Potwierdzone w praktyce: strzałki w tej konkretnej liście formatów działają płynnie, bez zacinania się** (w odróżnieniu od listy presetów Video Processora z 11.4).
+3. Po wybraniu FFmpeg dochodzą dodatkowe pola, każde jako osobna, podpisana kontrolka osiągalna Tabem: **„Video container format"** (domyślnie MPEG-4, czyli plik `.mp4`), **„Width"/"Height"** (domyślnie rozmiar z ustawień projektu, 11.1), **„Framerate"**, pole **„Video:"** z kodekiem (domyślnie **H.264**) i docelowym bitrate w kbps, pole **„Audio:"** z kodekiem (domyślnie **AAC**) i bitrate. **Potwierdzone w praktyce — wartości domyślne po wybraniu FFmpeg: MPEG-4, H.264 2048 kbps, AAC 128 kbps**, czyli standardowy, dobrze odtwarzający się plik MP4; nazwa pliku w polu „Render to:" automatycznie zmienia rozszerzenie na `.mp4`.
+4. Dalej identycznie jak w rozdziale 8: nazwa pliku w „Render output file name", **Tab, aż usłyszysz** „Render 1 file, przycisk", **Enter**. Jeśli chcesz dograć normalizację głośności/limiter do finalnego pliku wideo, działa ten sam przycisk „Postprocess..." z punktu 8.12.
+
+### 11.8 Ściąga: montaż wideo w skrócie
+
+1. Instalacja (raz): `winget install Gyan.FFmpeg.Shared`, skopiuj 7 DLL-i (avcodec/avdevice/avfilter/avformat/avutil/swresample/swscale) do `%APPDATA%\REAPER\UserPlugins`. Sprawdź: F4 → „video processor show decoder" → Enter, albo lista Format w oknie renderu.
+2. Rozmiar wideo projektu: Alt+Enter, Strzałka w prawo do zakładki „Video" (nie Ctrl+Tab, nie Enter na pasku zakładek!), Tab kilka razy do „Preferred video size" (szerokość, Tab, wysokość), Enter.
+3. Import klipu: Ctrl+I, pełna ścieżka, Enter (Insert bez Ctrl nie działa).
+4. Cięcie: Tab/S jak przy audio. Kontrola itemu: Ctrl+Prawo/Lewo (nie Ctrl+Shift+Spacja). Długość itemu: F2 → Length → Enter (+ Loop source przy powtarzaniu).
+5. Plansza z tekstem: F4 „insert dedicated video processor item” → Enter. Ctrl+F (okno FX). Lista presetów: litera O ×2 → „Overlay: Text/Timecode” (strzałki w dół mogą się zaciąć — wtedy litery, nie strzałki). Tekst: Tab do pola kodu, Ctrl+Home, Dół, Home, Shift+End, wpisz/wklej `#text="...";`, Ctrl+Enter.
+6. Logo: Ctrl+I obrazek → Ctrl+F → dodaj Video Processor → litera O ×1 → „Overlay: Image overlay” → ustaw opacity/zoom/offset. F2 → Length na całą długość filmu.
+7. Fade: F4 „set fade in length”/„set fade out length” → Enter (albo Ctrl+Alt+I/O jak przy audio). Crossfade: wymaga SWS, F4 „crossfade adjacent items”.
+8. Eksport: Ctrl+Alt+R, Format → strzałki w dół do „FFmpeg/libav encoder”, sprawdź Video container/Width/Height/Video/Audio (domyślnie MPEG-4/H.264/AAC), Render 1 file, Enter.
+
+## 12. Rozwiązywanie problemów
 
 - **NVDA milczy po skrótach:** sprawdź, czy nie otworzył się niewidoczny dialog (np. „Render Warning", okno aktualizacji). Zamknij go Esc.
 - **Item „zniknął":** Ctrl+Z i sprawdź Ctrl+Shift+Space. Najczęstsza przyczyna: Ctrl+Prawo względem **zaznaczonego** itemu, nie kursora.
@@ -365,3 +447,7 @@ Markery nie mają wpływu na eksportowany plik — to wyłącznie pomoc nawigacy
 - **Okno wtyczki nie pokazuje checkboxa ReaFIR:** tryb „Mode:" musi być „Subtract" (checkbox pojawia się tylko w nim).
 - **Odszumianie robi z ciszy głośny szum albo wycina mowę:** profil szumu jest zły. Sprawdź, czy normalizowałeś ciszę razem z mową (rozdział 4.0), czy pętla obejmowała tylko ciszę i czy odznaczyłeś checkbox profilu przed zamknięciem okna.
 - **Menu REAPER (Alt) w oknie FX jest niedostępne:** zamknij okno Esc i wróć do głównego widoku.
+- **Na liście Format renderu nie ma „FFmpeg/libav encoder":** biblioteki FFmpeg nie zostały znalezione. Sprawdź, czy skopiowałeś pliki DLL z wariantu „Shared" (nie statycznego „full_build") do `%APPDATA%\REAPER\UserPlugins`, i uruchom ponownie kontrolę z 11.0.
+- **Lista presetów Video Processora nie reaguje na Strzałkę w dół po pierwszym naciśnięciu:** nie próbuj dalej strzałek ani Alt+Dół (ten ostatni może przypadkiem zmienić parametr innej ścieżki). Użyj metody „pisanie litery" z rozdziału 11.4 — jest szybsza i nie ma tego problemu.
+- **Zaraz po dodaniu Video Processora Tab nie trafia na listę presetów:** to znany, potwierdzony w praktyce stan świeżo dodanej, nieskonfigurowanej wtyczki. Potrzebne jedno kliknięcie myszą w polu listy presetów (np. prośba o pomoc osoby widzącej) — po nim lista wchodzi do normalnej kolejności Tab/Shift+Tab.
+- **W oknie konfiguracji OSARA nie ma opcji „accessible video code editor" (albo podobnej) wspominanej w starszych notatkach:** w wersji sprawdzonej w tej instrukcji (REAPER 7.84 + aktualna OSARA) taka opcja nie istnieje w oknie „OSARA Configuration" — sprawdziłem wszystkie pola tego okna. Jeśli korzystasz z innej wersji OSARA, sprawdź samodzielnie listę pól w tym oknie, zanim założysz, że ta opcja tam jest.
