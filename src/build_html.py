@@ -1,8 +1,11 @@
-import re, unicodedata, html
+import re, unicodedata, html, os
 import markdown
 
-SRC = "/mnt/user-data/outputs/reaper-podcast-instrukcja-sprawdzona.md"
-OUT = "/mnt/user-data/outputs/poradnik-reaper-osara-nvda-podcast.html"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_TMP = os.path.join(_HERE, "..", "build-tmp")
+os.makedirs(_TMP, exist_ok=True)
+SRC = os.path.join(_HERE, "reaper-podcast-instrukcja-sprawdzona.md")
+OUT = os.path.join(_TMP, "poradnik-reaper-osara-nvda-podcast.html")
 
 TITLE = "Montaż podcastu w REAPERZE z OSARA i NVDA"
 SUB = "Poradnik obsługi z klawiatury, krok po kroku"

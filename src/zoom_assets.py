@@ -3,6 +3,15 @@ import zoom_meta
 
 FIGS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figs")
 ZOOMCTX_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zoomctx")
+OUT_IMG_DIR = os.environ.get("REAPER_IMG_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "deploy", "site", "images")
+_emitted = set()
+def _emit(src_path, out_name):
+    import shutil
+    os.makedirs(OUT_IMG_DIR, exist_ok=True)
+    if out_name not in _emitted:
+        shutil.copyfile(src_path, os.path.join(OUT_IMG_DIR, out_name))
+        _emitted.add(out_name)
+    return "images/" + out_name
 
 CSS_SNIPPET = """
 .zoomfig { margin:1.1rem 0 1.6rem; }
@@ -79,11 +88,11 @@ def _build_zoomfig(name, alt):
     detail_path = os.path.join(FIGS_DIR, f"{name}.jpg")
     if meta is None or not os.path.exists(detail_path):
         # fallback: plain image if something is missing
-        detail_b64 = _b64(detail_path) if os.path.exists(detail_path) else ""
-        return f'<img class="fig" loading="lazy" src="data:image/jpeg;base64,{detail_b64}" alt="{alt}">'
+        detail_src = _emit(detail_path, f"{name}.jpg") if os.path.exists(detail_path) else ""
+        return f'<img class="fig" loading="lazy" src="{detail_src}" alt="{alt}">'
     ctx_path = os.path.join(ZOOMCTX_DIR, f"{name}.jpg")
-    detail_b64 = _b64(detail_path)
-    ctx_b64 = _b64(ctx_path)
+    detail_src = _emit(detail_path, f"{name}.jpg")
+    ctx_src = _emit(ctx_path, f"{name}.ctx.jpg")
     cw, ch = meta["cw"], meta["ch"]
     scale, ox, oy = meta["scale"], meta["ox"], meta["oy"]
     return (
@@ -91,9 +100,9 @@ def _build_zoomfig(name, alt):
         f'<div class="zoomstage" style="aspect-ratio:{cw}/{ch};">'
         f'<img class="zoom-wide" aria-hidden="true" alt="" loading="lazy" '
         f'style="transform-origin:{ox}% {oy}%; --zoom-scale:{scale};" '
-        f'src="data:image/jpeg;base64,{ctx_b64}">'
+        f'src="{ctx_src}">'
         f'<img class="zoom-detail" loading="lazy" alt="{alt}" '
-        f'src="data:image/jpeg;base64,{detail_b64}">'
+        f'src="{detail_src}">'
         f'</div>'
         f'<button type="button" class="zoom-replay">↻ Pokaż na całym oknie REAPERA</button>'
         f'</figure>'

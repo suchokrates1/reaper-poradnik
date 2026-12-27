@@ -1,9 +1,11 @@
-import re, html
+import re, html, os
 import zoom_assets
 
-NV_SRC = "/mnt/user-data/outputs/poradnik-reaper-osara-nvda-podcast.html"
-LV_SRC = "/mnt/user-data/outputs/poradnik-reaper-slabowidzacy.html"
-OUT = "/mnt/user-data/outputs/poradnik-reaper-index.html"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_TMP = os.path.join(_HERE, "..", "build-tmp")
+NV_SRC = os.path.join(_TMP, "poradnik-reaper-osara-nvda-podcast.html")
+LV_SRC = os.path.join(_TMP, "poradnik-reaper-slabowidzacy.html")
+OUT = os.path.join(_HERE, "..", "deploy", "site", "index.html")
 
 EVENT = "Nagrywaj ShareOko"
 MAIL = "kontakt@vestmedia.pl"

@@ -2,9 +2,12 @@ import re, unicodedata, html, base64, os
 import markdown
 import zoom_assets
 
-SRC = "/mnt/user-data/outputs/reaper-podcast-slabowidzacy.md"
-OUT = "/mnt/user-data/outputs/poradnik-reaper-slabowidzacy.html"
-FIGS_DIR = os.path.dirname(os.path.abspath(__file__))  # markdown references figs/NAME.jpg relative to this
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_TMP = os.path.join(_HERE, "..", "build-tmp")
+os.makedirs(_TMP, exist_ok=True)
+SRC = os.path.join(_HERE, "reaper-podcast-slabowidzacy.md")
+OUT = os.path.join(_TMP, "poradnik-reaper-slabowidzacy.html")
+FIGS_DIR = _HERE  # markdown references figs/NAME.jpg relative to this
 
 TITLE = "Montaż podcastu w REAPERZE — poradnik dla słabowidzących"
 SUB = "Poradnik ze zrzutami ekranu, krok po kroku"
@@ -39,18 +42,16 @@ intro = re.sub(r"(?m)^# .*\n", "", head).strip()
 
 md = markdown.Markdown(extensions=["tables", "sane_lists"])
 
-_img_cache = {}
+import shutil
+IMG_OUT = os.environ.get("REAPER_IMG_OUT") or os.path.join(_HERE, "..", "deploy", "site", "images")
 def embed_images(h):
     def repl(m):
-        src = m.group(1)
+        src = m.group(1)                      # np. figs/NAME.jpg
         path = os.path.join(FIGS_DIR, src)
-        if path not in _img_cache:
-            with open(path, "rb") as f:
-                data = base64.b64encode(f.read()).decode("ascii")
-            ext = os.path.splitext(path)[1].lstrip(".").lower()
-            mime = "image/jpeg" if ext in ("jpg", "jpeg") else f"image/{ext}"
-            _img_cache[path] = f"data:{mime};base64,{data}"
-        return f'src="{_img_cache[path]}"'
+        base = os.path.basename(src)
+        os.makedirs(IMG_OUT, exist_ok=True)
+        shutil.copyfile(path, os.path.join(IMG_OUT, base))
+        return f'src="images/{base}"'
     return re.sub(r'src="(figs/[^"]+)"', repl, h)
 
 def render(body):
